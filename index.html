@@ -4,137 +4,136 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POCKET SIGNAL PRO</title>
+<title>Pocket Signal Pro</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- background:#080f1c;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#f4f6f8;color:#202a35;
+ font-family:Arial,sans-serif;padding-bottom:30px
 }
-
 header{
- background:#101b2d;
- padding:22px;
- border-bottom:1px solid #263750;
+ background:#fff;padding:17px 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #e9edf0;
 }
-
-header h1{
- margin:0;
- color:#45dda4;
- font-size:23px;
-}
-
-header p{
- color:#91a5bf;
- font-size:11px;
-}
-
-main{
- max-width:650px;
- margin:auto;
- padding:17px;
-}
-
+.logo{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.logo span{color:#159b70}
+.online{font-size:11px;color:#159b70}
+.container{max-width:650px;margin:auto;padding:20px 15px}
+.heading{margin-bottom:20px}
+.heading h1{font-size:24px;margin:0 0 5px}
+.heading p{font-size:13px;color:#87919b;margin:0}
 .card{
- background:#111e31;
- border:1px solid #263750;
- border-radius:14px;
- padding:17px;
- margin-bottom:15px;
+ background:white;border:1px solid #e8edf1;
+ border-radius:15px;padding:18px;margin-bottom:15px;
+ box-shadow:0 3px 12px rgba(25,40,55,.025)
 }
-
+.section-title{
+ font-size:12px;font-weight:bold;
+ letter-spacing:.7px;margin-bottom:16px
+}
 label{
- display:block;
- color:#9db1cc;
- font-size:12px;
- margin:12px 0 7px;
+ display:block;font-size:12px;
+ color:#78838e;margin:13px 0 7px
 }
-
-input,select,button{
- width:100%;
- padding:14px;
- border-radius:9px;
- border:1px solid #344761;
- background:#0b1627;
- color:white;
- font-size:14px;
+input,select{
+ width:100%;height:44px;padding:0 12px;
+ background:#f8fafb;border:1px solid #e1e7ec;
+ border-radius:9px;color:#25313d;outline:none
 }
-
+input:focus,select:focus{border-color:#159b70}
 button{
- background:#087e5c;
- border:0;
- font-weight:bold;
- margin-top:15px;
- cursor:pointer;
+ border:0;border-radius:9px;padding:13px;
+ font-weight:bold;cursor:pointer
 }
-
-button:disabled{
- opacity:.5;
+button:disabled{opacity:.4;cursor:not-allowed}
+.analyze{
+ width:100%;background:#17212b;color:white;
+ margin-top:17px
 }
-
+.status{font-size:11px;color:#87919b;margin-top:12px}
+.signal-card{text-align:center;padding:22px 18px}
+.signal-top{
+ display:flex;justify-content:space-between;
+ font-size:11px;color:#87919b
+}
+.pair{font-size:17px;font-weight:bold;margin-top:25px}
 .signal{
- text-align:center;
- font-size:40px;
- font-weight:bold;
- padding:20px 0;
+ font-size:48px;font-weight:800;
+ margin:8px 0;letter-spacing:-2px
 }
-
-.call{color:#40e3a0}
-.put{color:#ff687c}
-.wait{color:#f2c66d}
-
-.timer{
- text-align:center;
- font-size:38px;
- font-weight:bold;
- color:#f2c66d;
- margin:10px;
+.call{color:#159b70}
+.put{color:#dc5362}
+.wait{color:#d39b35}
+.signal-info{font-size:12px;color:#87919b}
+.timer-box{
+ margin:22px 0;padding:18px 0;
+ border-top:1px solid #edf0f2;
+ border-bottom:1px solid #edf0f2
 }
-
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
+.timer{font-size:39px;font-weight:800;letter-spacing:1px}
+.timer-label{
+ color:#87919b;font-size:10px;
+ letter-spacing:1px;margin-top:5px
 }
-
-.metric{
- background:#0b1627;
- border-radius:10px;
- padding:14px;
+.prompt{font-size:12px;color:#87919b;margin-bottom:12px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.win{
+ background:#159b70;color:white
 }
-
-.metric small{
- color:#91a5bf;
+.lose{
+ background:#dc5362;color:white
 }
-
-.metric strong{
- display:block;
- margin-top:8px;
- font-size:19px;
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin-bottom:15px
 }
-
-.muted{
- color:#9db1cc;
- font-size:12px;
- line-height:1.6;
+.stat{
+ background:white;border:1px solid #e8edf1;
+ border-radius:12px;padding:14px 10px
 }
-
-.history{
- font-size:12px;
- line-height:2;
- color:#c2d0e3;
- overflow-wrap:anywhere;
+.stat small{font-size:10px;color:#87919b}
+.stat strong{
+ display:block;font-size:23px;margin-top:7px
 }
-
+.green{color:#159b70}
+.red{color:#dc5362}
+.history-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:14px
+}
+.history-head h3{font-size:12px;margin:0}
+.clear{
+ background:transparent;color:#87919b;
+ font-size:10px;padding:5px
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:430px}
+th{
+ text-align:left;font-size:10px;color:#87919b;
+ padding:11px 7px;border-bottom:1px solid #edf0f2
+}
+td{
+ font-size:11px;padding:13px 7px;
+ border-bottom:1px solid #f0f2f4
+}
+.tag{
+ padding:5px 7px;border-radius:5px;
+ font-size:10px;font-weight:bold
+}
+.tag-call,.tag-win{background:#e5f6ef;color:#159b70}
+.tag-put,.tag-lose{background:#fdebed;color:#dc5362}
+.tag-wait,.tag-pending{background:#fff5df;color:#b78729}
+.empty{text-align:center;color:#9ba5ae;padding:25px}
 footer{
- font-size:11px;
- color:#91a5bf;
- line-height:1.6;
- padding:15px;
+ font-size:10px;line-height:1.7;
+ color:#929ca5;padding:5px 3px
+}
+@media(max-width:380px){
+ .stats{gap:5px}
+ .stat{padding:12px 7px}
+ .stat strong{font-size:19px}
 }
 </style>
 </head>
@@ -142,399 +141,477 @@ footer{
 <body>
 
 <header>
-<h1>AzureSignals</h1>
-<p>REAL-TIME MARKET SIGNAL ANALYZER</p>
+ <div class="logo">AzureSignals <span>PRO</span></div>
+ <div class="online">● ONLINE</div>
 </header>
 
-<main>
+<main class="container">
 
-<div class="card">
+ <div class="heading">
+  <h1>Dashboard</h1>
+  <p>Real-time market signal analysis</p>
+ </div>
 
-<h3>MARKET CONFIGURATION</h3>
+ <!-- SETTINGS -->
+ <section class="card">
+  <div class="section-title">MARKET SETTINGS</div>
 
-<label>Twelve Data API KEY</label>
-<input
- id="api"
- type="password"
- placeholder="Masukkan API Key"
- autocomplete="off"
->
+  <label>API KEY</label>
+  <input id="api" type="password"
+   placeholder="Masukkan Twelve Data API Key">
 
-<label>CURRENCY PAIR</label>
-<select id="pair">
-<option value="EUR/USD">EUR/USD</option>
-<option value="GBP/USD">GBP/USD</option>
-<option value="USD/JPY">USD/JPY</option>
-<option value="AUD/USD">AUD/USD</option>
-<option value="USD/CAD">USD/CAD</option>
-<option value="EUR/JPY">EUR/JPY</option>
-<option value="GBP/JPY">GBP/JPY</option>
-</select>
+  <label>TRADING PAIR</label>
+  <select id="pair">
+   <option>EUR/USD</option>
+   <option>GBP/USD</option>
+   <option>USD/JPY</option>
+   <option>AUD/USD</option>
+   <option>USD/CAD</option>
+   <option>EUR/JPY</option>
+   <option>GBP/JPY</option>
+   <option>XAU/USD</option>
+  </select>
 
-<label>TIMEFRAME</label>
-<select id="tf">
-<option value="1min">M1</option>
-<option value="5min">M5</option>
-<option value="15min">M15</option>
-</select>
+  <label>TIMEFRAME</label>
+  <select id="tf">
+   <option value="1min">M1</option>
+   <option value="5min">M5</option>
+   <option value="15min">M15</option>
+  </select>
 
-<button id="analyzeBtn" onclick="analyze()">
-ANALISIS SEKARANG
-</button>
+  <button class="analyze" id="analyze">
+   ANALISIS SEKARANG
+  </button>
 
-<div id="status" class="muted">
-BOT SIAP DIGUNAKAN
-</div>
+  <div class="status" id="status">
+   Siap melakukan analisis.
+  </div>
+ </section>
 
-</div>
+ <!-- SIGNAL -->
+ <section class="card signal-card">
 
-<div class="card">
+  <div class="signal-top">
+   <span>LATEST SIGNAL</span>
+   <span id="signalStatus">NO SIGNAL</span>
+  </div>
 
-<div class="muted" style="text-align:center">
-HASIL SIGNAL
-</div>
+  <div class="pair" id="signalPair">EUR/USD</div>
 
-<div id="signal" class="signal wait">
-WAIT
-</div>
+  <div class="signal wait" id="signal">—</div>
 
-<div id="reason" class="muted" style="text-align:center">
-Tekan ANALISIS SEKARANG untuk memulai.
-</div>
+  <div class="signal-info" id="reason">
+   Menunggu hasil analisis
+  </div>
 
-<div class="timer" id="timer">--:--</div>
+  <div class="timer-box">
+   <div class="timer" id="timer">01:00</div>
+   <div class="timer-label" id="timerLabel">
+    SIGNAL VALIDITY
+   </div>
+  </div>
 
-<div class="muted" style="text-align:center">
-MASA BERLAKU SIGNAL: 60 DETIK
-</div>
+  <div class="prompt" id="prompt">
+   Pilihan WIN / LOSE tersedia setelah 60 detik.
+  </div>
 
-</div>
+  <div class="results">
+   <button class="win" id="win" disabled>✓ WIN</button>
+   <button class="lose" id="lose" disabled>✕ LOSE</button>
+  </div>
 
-<div class="grid">
+ </section>
 
-<div class="metric">
-<small>RSI 14</small>
-<strong id="rsi">--</strong>
-</div>
+ <!-- STATISTICS -->
+ <div class="stats">
 
-<div class="metric">
-<small>EMA TREND</small>
-<strong id="ema">--</strong>
-</div>
+  <div class="stat">
+   <small>TOTAL</small>
+   <strong id="total">0</strong>
+  </div>
 
-<div class="metric">
-<small>MACD</small>
-<strong id="macd">--</strong>
-</div>
+  <div class="stat">
+   <small>WIN</small>
+   <strong class="green" id="wins">0</strong>
+  </div>
 
-<div class="metric">
-<small>LAST PRICE</small>
-<strong id="price">--</strong>
-</div>
+  <div class="stat">
+   <small>WIN RATE</small>
+   <strong id="accuracy">—</strong>
+  </div>
 
-</div>
+ </div>
 
-<div class="card">
-<h3>SIGNAL HISTORY</h3>
-<div id="history" class="history">
-Belum ada riwayat sinyal.
-</div>
-</div>
+ <!-- HISTORY -->
+ <section class="card">
 
-<footer>
-PERINGATAN RISIKO:
-Sinyal dihasilkan berdasarkan analisis teknikal dan data dari Twelve Data.
-Data ini bukan feed resmi Pocket Option dan dapat berbeda, khususnya pada aset OTC.
-Sinyal tidak menjamin keuntungan. Gunakan akun demo untuk pengujian.
-</footer>
+  <div class="history-head">
+   <h3>SIGNAL HISTORY</h3>
+   <button class="clear" id="clear">HAPUS</button>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>TIME</th>
+      <th>PAIR</th>
+      <th>TF</th>
+      <th>SIGNAL</th>
+      <th>RESULT</th>
+     </tr>
+    </thead>
+    <tbody id="history">
+     <tr><td colspan="5" class="empty">
+      Belum ada riwayat sinyal
+     </td></tr>
+    </tbody>
+   </table>
+  </div>
+
+ </section>
+
+ <footer>
+  Sinyal menggunakan indikator EMA 12/26, RSI 14,
+  dan momentum MACD sederhana. Data bersumber dari
+  Twelve Data, bukan feed resmi Pocket Option.
+  Sinyal tidak menjamin profit. WIN dan LOSE dicatat
+  secara manual oleh pengguna. Gunakan akun demo
+  untuk pengujian.
+ </footer>
 
 </main>
 
 <script>
+const $=id=>document.getElementById(id);
 
+const STORAGE="pocket_signal_pro_history_v3";
+
+let history=[];
+let active=null;
+let interval=null;
 let busy=false;
-let expiryInterval=null;
-let expiryTime=null;
 
-function $(id){
- return document.getElementById(id);
+try{
+ history=JSON.parse(localStorage.getItem(STORAGE)||"[]");
+ if(!Array.isArray(history))history=[];
+}catch(e){history=[]}
+
+function save(){
+ localStorage.setItem(STORAGE,JSON.stringify(history));
 }
 
 function ema(data,period){
-
- const k=2/(period+1);
-
- let value=data
- .slice(0,period)
+ let k=2/(period+1);
+ let value=data.slice(0,period)
  .reduce((a,b)=>a+b,0)/period;
 
  for(let i=period;i<data.length;i++){
   value=data[i]*k+value*(1-k);
  }
-
  return value;
 }
 
 function rsi(data,period=14){
-
- let gains=0;
- let losses=0;
+ let gain=0,loss=0;
 
  for(let i=data.length-period;i<data.length;i++){
-
-  const change=data[i]-data[i-1];
-
-  if(change>0){
-   gains+=change;
-  }else{
-   losses-=change;
-  }
-
+  let change=data[i]-data[i-1];
+  if(change>0)gain+=change;
+  else loss-=change;
  }
 
- const avgGain=gains/period;
- const avgLoss=losses/period;
+ if(loss===0)return 100;
 
- if(avgLoss===0)return 100;
-
- const rs=avgGain/avgLoss;
-
- return 100-(100/(1+rs));
+ return 100-(100/(1+(gain/period)/(loss/period)));
 }
 
-function calculateMACD(data){
-
- const values=[];
+function macd(data){
+ let values=[];
 
  for(let i=25;i<data.length;i++){
-
-  values.push(
-   ema(data.slice(0,i+1),12)-
-   ema(data.slice(0,i+1),26)
-  );
-
+  let part=data.slice(0,i+1);
+  values.push(ema(part,12)-ema(part,26));
  }
 
- return {
-  current:values.at(-1),
-  previous:values.at(-2)
+ return{
+  now:values[values.length-1],
+  prev:values[values.length-2]
  };
-
 }
 
-function startExpiry(){
+function stats(){
+ let scored=history.filter(x=>
+  x.result==="WIN"||x.result==="LOSE"
+ );
 
- clearInterval(expiryInterval);
+ let wins=scored.filter(x=>x.result==="WIN").length;
 
- expiryTime=Date.now()+60000;
+ $("total").textContent=scored.length;
+ $("wins").textContent=wins;
 
- updateTimer();
-
- expiryInterval=setInterval(updateTimer,250);
-
+ $("accuracy").textContent=scored.length?
+  (wins/scored.length*100).toFixed(1)+"%":"—";
 }
 
-function updateTimer(){
+function render(){
 
- const remaining=expiryTime-Date.now();
+ let body=$("history");
+ body.innerHTML="";
 
- if(remaining<=0){
-
-  clearInterval(expiryInterval);
-
-  $("timer").textContent="00:00";
-
-  $("signal").textContent="EXPIRED";
-  $("signal").className="signal wait";
-
-  $("reason").textContent=
-   "Signal berakhir. Tekan ANALISIS SEKARANG untuk mendapatkan sinyal baru.";
-
-  $("status").textContent="SIGNAL EXPIRED";
-
-  $("analyzeBtn").textContent="ANALISIS LAGI";
-
+ if(!history.length){
+  body.innerHTML='<tr><td colspan="5" class="empty">Belum ada riwayat sinyal</td></tr>';
+  stats();
   return;
  }
 
- const seconds=Math.ceil(remaining/1000);
+ history.slice(0,50).forEach(x=>{
 
- $("timer").textContent=
-  "00:"+String(seconds).padStart(2,"0");
+  let tr=document.createElement("tr");
 
+  let values=[
+   new Date(x.time).toLocaleTimeString("id-ID"),
+   x.pair,x.tf,x.signal,x.result||"PENDING"
+  ];
+
+  values.forEach((v,i)=>{
+
+   let td=document.createElement("td");
+
+   if(i>=3){
+    let span=document.createElement("span");
+    span.className="tag ";
+
+    if(i===3){
+     span.className+=x.signal==="CALL"?
+      "tag-call":x.signal==="PUT"?"tag-put":"tag-wait";
+    }else{
+     span.className+=x.result==="WIN"?
+      "tag-win":x.result==="LOSE"?"tag-lose":"tag-pending";
+    }
+
+    span.textContent=v;
+    td.appendChild(span);
+   }else{
+    td.textContent=v;
+   }
+
+   tr.appendChild(td);
+  });
+
+  body.appendChild(tr);
+ });
+
+ stats();
+}
+
+function expire(){
+
+ if(!active||active.expired)return;
+
+ active.expired=true;
+ clearInterval(interval);
+
+ $("timer").textContent="00:00";
+ $("signalStatus").textContent="EXPIRED";
+ $("timerLabel").textContent="SIGNAL FINISHED";
+
+ if(active.signal!=="WAIT"){
+  $("prompt").textContent="Pilih hasil transaksi kamu.";
+  $("win").disabled=false;
+  $("lose").disabled=false;
+ }else{
+  $("prompt").textContent="WAIT: tidak ada entry.";
+ }
+}
+
+function tick(){
+
+ if(!active)return;
+
+ let remaining=Math.max(0,active.end-Date.now());
+ let seconds=Math.ceil(remaining/1000);
+
+ $("timer").textContent="00:"+
+  String(seconds).padStart(2,"0");
+
+ if(remaining<=0)expire();
+}
+
+function result(value){
+
+ if(!active||!active.expired||
+    active.signal==="WAIT"||active.result)return;
+
+ active.result=value;
+
+ let item=history.find(x=>x.id===active.id);
+ if(item)item.result=value;
+
+ save();
+ render();
+
+ $("win").disabled=true;
+ $("lose").disabled=true;
+
+ $("prompt").textContent=
+  "Hasil "+value+" berhasil disimpan.";
+
+ $("status").textContent=
+  "Riwayat dan akurasi berhasil diperbarui.";
 }
 
 async function analyze(){
 
  if(busy)return;
 
- const key=$("api").value.trim();
+ if(active&&!active.expired){
+  $("status").textContent=
+   "Tunggu sampai sinyal sebelumnya berakhir.";
+  return;
+ }
 
- if(!key){
-  $("status").textContent="Masukkan API KEY terlebih dahulu.";
+ let api=$("api").value.trim();
+
+ if(!api){
+  $("status").textContent="API Key harus diisi.";
   return;
  }
 
  busy=true;
+ $("analyze").disabled=true;
+ $("analyze").textContent="MENGANALISIS...";
 
- clearInterval(expiryInterval);
+ clearInterval(interval);
+ $("win").disabled=true;
+ $("lose").disabled=true;
 
- $("analyzeBtn").disabled=true;
- $("analyzeBtn").textContent="MENGANALISIS...";
-
- $("signal").textContent="WAIT";
+ $("signal").textContent="...";
  $("signal").className="signal wait";
-
- $("timer").textContent="--:--";
-
- $("status").textContent="MENGAMBIL DATA PASAR...";
+ $("signalStatus").textContent="LOADING";
 
  try{
 
-  const pair=$("pair").value;
-  const tf=$("tf").value;
+  let pair=$("pair").value;
+  let tf=$("tf").value;
 
-  const url=new URL(
+  let url=new URL(
    "https://api.twelvedata.com/time_series"
   );
 
   url.searchParams.set("symbol",pair);
   url.searchParams.set("interval",tf);
   url.searchParams.set("outputsize","100");
-  url.searchParams.set("apikey",key);
+  url.searchParams.set("apikey",api);
 
-  const response=await fetch(url);
+  let response=await fetch(url);
+  let data=await response.json();
 
-  const json=await response.json();
-
-  if(!response.ok || json.status==="error"){
-   throw new Error(
-    json.message||"Gagal mengambil data pasar."
-   );
+  if(!response.ok||data.status==="error"){
+   throw Error(data.message||"API gagal.");
   }
 
-  if(!json.values||json.values.length<35){
-   throw new Error("Data candle tidak mencukupi.");
+  if(!data.values||data.values.length<35){
+   throw Error("Data candle tidak mencukupi.");
   }
 
-  const candles=json.values.slice().reverse();
+  let prices=data.values.slice().reverse()
+   .map(x=>Number(x.close));
 
-  const prices=candles.map(
-   c=>Number(c.close)
-  );
-
-  if(prices.some(p=>!Number.isFinite(p))){
-   throw new Error("Data harga tidak valid.");
+  if(prices.some(x=>!Number.isFinite(x))){
+   throw Error("Data harga tidak valid.");
   }
 
-  const fast=ema(prices,12);
-  const slow=ema(prices,26);
+  let fast=ema(prices,12);
+  let slow=ema(prices,26);
+  let strength=rsi(prices);
+  let m=macd(prices);
 
-  const macd=calculateMACD(prices);
-  const strength=rsi(prices);
+  let bullish=fast>slow&&m.now>m.prev;
+  let bearish=fast<slow&&m.now<m.prev;
 
-  const bullish=
-   fast>slow &&
-   macd.current>macd.previous;
+  let signal="WAIT";
+  let reason="Belum ada kondisi entry yang kuat.";
 
-  const bearish=
-   fast<slow &&
-   macd.current<macd.previous;
-
-  let result="WAIT";
-  let explanation="Belum ada konfirmasi tren yang cukup.";
-
-  if(
-   bullish &&
-   strength>=52 &&
-   strength<=68
-  ){
-
-   result="CALL";
-
-   explanation=
-    "Tren bullish dan momentum mendukung. Periksa konfirmasi candle.";
-
-  }else if(
-   bearish &&
-   strength<=48 &&
-   strength>=32
-  ){
-
-   result="PUT";
-
-   explanation=
-    "Tren bearish dan momentum mendukung. Periksa konfirmasi candle.";
-
+  if(bullish&&strength>=52&&strength<=68){
+   signal="CALL";
+   reason="Tren bullish dan momentum mendukung.";
   }
 
-  $("signal").textContent=result;
-  $("signal").className="signal "+
-   result.toLowerCase();
-
-  $("reason").textContent=explanation;
-
-  $("rsi").textContent=strength.toFixed(2);
-
-  $("ema").textContent=
-   fast>slow?"BULLISH":"BEARISH";
-
-  $("macd").textContent=
-   macd.current.toFixed(6);
-
-  $("price").textContent=
-   prices.at(-1);
-
-  $("status").textContent=
-   "ANALISIS SELESAI • "+
-   new Date().toLocaleTimeString("id-ID");
-
-  // Simpan riwayat
-  const line=document.createElement("div");
-
-  line.textContent=
-   new Date().toLocaleTimeString("id-ID")+
-   " | "+pair+
-   " | "+tf+
-   " | "+result;
-
-  if($("history").textContent==="Belum ada riwayat sinyal."){
-   $("history").textContent="";
+  if(bearish&&strength<=48&&strength>=32){
+   signal="PUT";
+   reason="Tren bearish dan momentum mendukung.";
   }
 
-  $("history").prepend(line);
+  let now=Date.now();
 
-  while($("history").children.length>15){
-   $("history").lastElementChild.remove();
-  }
+  active={
+   id:String(now)+"-"+Math.random(),
+   signal:signal,
+   end:now+60000,
+   expired:false,
+   result:null
+  };
 
-  // Sinyal berlaku 60 detik sejak berhasil dibuat
-  startExpiry();
+  $("signalPair").textContent=pair;
+  $("signal").textContent=signal;
+  $("signal").className="signal "+signal.toLowerCase();
+  $("reason").textContent=reason+" RSI "+strength.toFixed(1);
+  $("signalStatus").textContent="ACTIVE";
+  $("timerLabel").textContent="SIGNAL VALIDITY";
 
-  $("analyzeBtn").textContent="ANALISIS LAGI";
+  $("prompt").textContent=
+   signal==="WAIT"?"Tidak ada entry.":"WIN / LOSE aktif setelah 60 detik.";
 
- }catch(error){
+  history.unshift({
+   id:active.id,
+   time:now,
+   pair:pair,
+   tf:$("tf").selectedOptions[0].textContent,
+   signal:signal,
+   result:null
+  });
 
-  $("status").textContent="ERROR: "+error.message;
+  history=history.slice(0,100);
+  save();
+  render();
 
-  $("signal").textContent="WAIT";
+  $("status").textContent="Analisis berhasil: "+pair;
+
+  tick();
+  interval=setInterval(tick,250);
+
+ }catch(e){
+
+  $("signal").textContent="ERROR";
   $("signal").className="signal wait";
-
-  $("reason").textContent=
-   "Periksa API key, koneksi internet, dan kuota API.";
-
-  $("timer").textContent="--:--";
+  $("signalStatus").textContent="ERROR";
+  $("reason").textContent=e.message;
+  $("status").textContent="Gagal mengambil data market.";
 
  }finally{
 
   busy=false;
-  $("analyzeBtn").disabled=false;
-
+  $("analyze").disabled=false;
+  $("analyze").textContent="ANALISIS LAGI";
  }
-
 }
 
+$("analyze").onclick=analyze;
+$("win").onclick=()=>result("WIN");
+$("lose").onclick=()=>result("LOSE");
+
+$("clear").onclick=()=>{
+ if(confirm("Hapus semua riwayat?")){
+  history=[];
+  save();
+  render();
+ }
+};
+
+render();
 </script>
 
 </body>
-</html>
+   </html>
+   
