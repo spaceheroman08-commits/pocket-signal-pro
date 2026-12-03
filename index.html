@@ -3,53 +3,52 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
 <title>Pocket Signal Pro</title>
 
 <style>
 *{box-sizing:border-box}
 
 :root{
- --bg:#f4f6f8;
- --card:#ffffff;
+ --bg:#f3f5f7;
+ --card:#fff;
  --text:#202a35;
- --muted:#87919b;
- --border:#e8edf1;
- --input:#f8fafb;
- --soft:#edf1f4;
+ --muted:#89939e;
+ --border:#e7ebef;
+ --input:#f7f9fa;
  --green:#159b70;
  --red:#dc5362;
  --yellow:#d39b35;
- --shadow:0 3px 12px rgba(25,40,55,.025);
+ --soft:#edf1f4;
 }
 
 body.dark{
- --bg:#10161d;
+ --bg:#101820;
  --card:#19232e;
  --text:#edf2f7;
- --muted:#8c9aaa;
- --border:#2a3745;
+ --muted:#8d9aa8;
+ --border:#293744;
  --input:#111b25;
  --soft:#263442;
- --shadow:0 4px 15px rgba(0,0,0,.12);
 }
 
 body{
  margin:0;
+ padding-bottom:30px;
  background:var(--bg);
  color:var(--text);
  font-family:Arial,sans-serif;
- padding-bottom:30px;
- transition:background .2s,color .2s;
+ transition:.2s;
 }
 
 header{
  background:var(--card);
- padding:16px 20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
  border-bottom:1px solid var(--border);
+ padding:17px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
 }
 
 .logo{
@@ -63,12 +62,12 @@ header{
 .header-right{
  display:flex;
  align-items:center;
- gap:13px;
+ gap:12px;
 }
 
 .online{
- font-size:11px;
  color:var(--green);
+ font-size:11px;
 }
 
 .theme-btn{
@@ -76,7 +75,6 @@ header{
  color:var(--text);
  padding:9px 11px;
  font-size:12px;
- border-radius:9px;
 }
 
 .container{
@@ -101,10 +99,9 @@ header{
 .card{
  background:var(--card);
  border:1px solid var(--border);
- border-radius:15px;
+ border-radius:16px;
  padding:18px;
  margin-bottom:15px;
- box-shadow:var(--shadow);
 }
 
 .section-title{
@@ -123,12 +120,12 @@ label{
 
 input,select{
  width:100%;
- height:44px;
+ height:45px;
  padding:0 12px;
- background:var(--input);
  border:1px solid var(--border);
- border-radius:9px;
+ background:var(--input);
  color:var(--text);
+ border-radius:10px;
  outline:none;
 }
 
@@ -138,7 +135,7 @@ input:focus,select:focus{
 
 button{
  border:0;
- border-radius:9px;
+ border-radius:10px;
  padding:13px;
  font-weight:bold;
  cursor:pointer;
@@ -151,12 +148,12 @@ button:disabled{
 
 .analyze{
  width:100%;
- background:#17212b;
+ margin-top:18px;
+ background:#17232d;
  color:white;
- margin-top:17px;
 }
 
-.dark .analyze{
+body.dark .analyze{
  background:var(--green);
 }
 
@@ -164,7 +161,10 @@ button:disabled{
  font-size:11px;
  color:var(--muted);
  margin-top:12px;
+ line-height:1.5;
 }
+
+/* SIGNAL */
 
 .signal-card{
  text-align:center;
@@ -179,26 +179,34 @@ button:disabled{
 }
 
 .pair{
- font-size:17px;
+ font-size:18px;
  font-weight:bold;
  margin-top:25px;
 }
 
 .signal{
- font-size:48px;
+ font-size:47px;
  font-weight:800;
- margin:8px 0;
+ margin:10px 0;
  letter-spacing:-2px;
 }
 
-.call{color:var(--green)}
-.put{color:var(--red)}
-.wait{color:var(--yellow)}
+.buy{color:var(--green)}
+.sell{color:var(--red)}
+
+.no-signal{
+ color:var(--muted);
+ font-size:23px;
+ letter-spacing:-.5px;
+}
 
 .signal-info{
  font-size:12px;
  color:var(--muted);
+ line-height:1.6;
 }
+
+/* TIMER */
 
 .timer-box{
  margin:22px 0;
@@ -208,15 +216,14 @@ button:disabled{
 }
 
 .timer{
- font-size:39px;
+ font-size:40px;
  font-weight:800;
- letter-spacing:1px;
  font-variant-numeric:tabular-nums;
 }
 
 .timer-label{
- color:var(--muted);
  font-size:10px;
+ color:var(--muted);
  letter-spacing:1px;
  margin-top:5px;
 }
@@ -243,6 +250,8 @@ button:disabled{
  color:white;
 }
 
+/* STATISTICS */
+
 .stats{
  display:grid;
  grid-template-columns:repeat(3,1fr);
@@ -253,13 +262,13 @@ button:disabled{
 .stat{
  background:var(--card);
  border:1px solid var(--border);
- border-radius:12px;
+ border-radius:13px;
  padding:14px 10px;
 }
 
 .stat small{
- font-size:10px;
  color:var(--muted);
+ font-size:10px;
 }
 
 .stat strong{
@@ -270,6 +279,8 @@ button:disabled{
 
 .green{color:var(--green)}
 .red{color:var(--red)}
+
+/* HISTORY */
 
 .history-head{
  display:flex;
@@ -313,23 +324,24 @@ td{
 }
 
 .tag{
- padding:5px 7px;
- border-radius:5px;
+ display:inline-block;
+ padding:5px 8px;
+ border-radius:6px;
  font-size:10px;
  font-weight:bold;
 }
 
-.tag-call,.tag-win{
+.tag-buy,.tag-win{
  background:#e5f6ef;
  color:#159b70;
 }
 
-.tag-put,.tag-lose{
+.tag-sell,.tag-lose{
  background:#fdebed;
  color:#dc5362;
 }
 
-.tag-wait,.tag-pending{
+.tag-pending{
  background:#fff5df;
  color:#b78729;
 }
@@ -347,12 +359,13 @@ footer{
  padding:5px 3px;
 }
 
+.hidden{display:none!important}
+
 @media(max-width:380px){
  .stats{gap:5px}
  .stat{padding:12px 7px}
  .stat strong{font-size:19px}
  .logo{font-size:14px}
- .header-right{gap:7px}
 }
 </style>
 </head>
@@ -360,13 +373,13 @@ footer{
 <body>
 
 <header>
- <div class="logo">POCKET SIGNAL <span>PRO</span></div>
+ <div class="logo">
+  AzureSignals <span>PRO</span>
+ </div>
 
  <div class="header-right">
   <div class="online">● ONLINE</div>
-  <button class="theme-btn" id="themeBtn">
-   🌙 Dark
-  </button>
+  <button class="theme-btn" id="themeBtn">🌙 Dark</button>
  </div>
 </header>
 
@@ -377,7 +390,10 @@ footer{
   <p>Real-time market signal analysis</p>
  </div>
 
+ <!-- SETTINGS -->
+
  <section class="card">
+
   <div class="section-title">MARKET SETTINGS</div>
 
   <label>API KEY</label>
@@ -410,7 +426,10 @@ footer{
   <div class="status" id="status">
    Siap melakukan analisis.
   </div>
+
  </section>
+
+ <!-- LATEST SIGNAL -->
 
  <section class="card signal-card">
 
@@ -421,29 +440,47 @@ footer{
 
   <div class="pair" id="signalPair">EUR/USD</div>
 
-  <div class="signal wait" id="signal">—</div>
-
-  <div class="signal-info" id="reason">
-   Menunggu hasil analisis
+  <div class="signal no-signal" id="signal">
+   NO SIGNAL
   </div>
 
-  <div class="timer-box">
+  <div class="signal-info" id="reason">
+   Menunggu hasil analisis.
+  </div>
+
+  <!-- TIMER HANYA UNTUK BUY / SELL -->
+
+  <div class="timer-box hidden" id="timerBox">
+
    <div class="timer" id="timer">01:00</div>
+
    <div class="timer-label" id="timerLabel">
     SIGNAL VALIDITY
    </div>
+
   </div>
 
-  <div class="prompt" id="prompt">
-   Pilihan WIN / LOSE tersedia setelah 60 detik.
+  <div class="prompt hidden" id="prompt">
+   Tunggu sampai waktu signal selesai.
   </div>
 
-  <div class="results">
-   <button class="win" id="win" disabled>✓ WIN</button>
-   <button class="lose" id="lose" disabled>✕ LOSE</button>
+  <!-- RESULT BUTTONS -->
+
+  <div class="results hidden" id="results">
+
+   <button class="win" id="win" disabled>
+    ✓ WIN
+   </button>
+
+   <button class="lose" id="lose" disabled>
+    ✕ LOSE
+   </button>
+
   </div>
 
  </section>
+
+ <!-- STATISTICS -->
 
  <div class="stats">
 
@@ -464,6 +501,8 @@ footer{
 
  </div>
 
+ <!-- HISTORY -->
+
  <section class="card">
 
   <div class="history-head">
@@ -472,6 +511,7 @@ footer{
   </div>
 
   <div class="table-wrap">
+
    <table>
     <thead>
      <tr>
@@ -490,7 +530,9 @@ footer{
       </td>
      </tr>
     </tbody>
+
    </table>
+
   </div>
 
  </section>
@@ -499,30 +541,33 @@ footer{
   Indikator menggunakan EMA 12/26, RSI 14 dan
   momentum MACD sederhana. Data bersumber dari
   Twelve Data, bukan feed resmi Pocket Option.
-  Sinyal tidak menjamin profit. Hasil WIN/LOSE
-  dicatat secara manual oleh pengguna. Gunakan
-  akun demo untuk pengujian.
+  WAIT tidak dicatat sebagai signal. Hanya BUY/SELL
+  yang masuk riwayat. Hasil WIN/LOSE dicatat manual.
+  Signal tidak menjamin profit.
  </footer>
 
 </main>
 
 <script>
+
 const $=id=>document.getElementById(id);
 
-const STORAGE="pocket_signal_pro_history_v4";
-const THEME="pocket_signal_pro_theme";
+const STORAGE="pocket_signal_history_v5";
+const THEME="pocket_signal_theme_v5";
 
 let history=[];
 let active=null;
 let interval=null;
-let startTimeout=null;
 let busy=false;
 let generation=0;
 
 // THEME
 
 function setTheme(theme){
- document.body.classList.toggle("dark",theme==="dark");
+
+ document.body.classList.toggle(
+  "dark",theme==="dark"
+ );
 
  $("themeBtn").textContent=
   theme==="dark"?"☀️ Light":"🌙 Dark";
@@ -533,80 +578,102 @@ function setTheme(theme){
 setTheme(localStorage.getItem(THEME)||"light");
 
 $("themeBtn").onclick=()=>{
- setTheme(
-  document.body.classList.contains("dark")
-   ?"light":"dark"
- );
+
+ let dark=document.body.classList.contains("dark");
+
+ setTheme(dark?"light":"dark");
+
 };
 
 // LOAD HISTORY
 
 try{
+
  history=JSON.parse(
   localStorage.getItem(STORAGE)||"[]"
  );
 
  if(!Array.isArray(history))history=[];
+
 }catch(e){
+
  history=[];
+
 }
 
 function save(){
+
  localStorage.setItem(
   STORAGE,JSON.stringify(history)
  );
+
 }
 
 // INDICATORS
 
 function ema(data,period){
+
  let k=2/(period+1);
 
  let value=data.slice(0,period)
   .reduce((a,b)=>a+b,0)/period;
 
  for(let i=period;i<data.length;i++){
+
   value=data[i]*k+value*(1-k);
+
  }
 
  return value;
+
 }
 
 function rsi(data,period=14){
- let gain=0,loss=0;
+
+ let gain=0;
+ let loss=0;
 
  for(let i=data.length-period;i<data.length;i++){
+
   let change=data[i]-data[i-1];
 
   if(change>0)gain+=change;
   else loss-=change;
+
  }
 
  if(loss===0)return 100;
 
  return 100-(100/(1+(gain/period)/(loss/period)));
+
 }
 
 function macd(data){
+
  let values=[];
 
  for(let i=25;i<data.length;i++){
+
   let part=data.slice(0,i+1);
 
   values.push(
    ema(part,12)-ema(part,26)
   );
+
  }
 
  return{
   now:values[values.length-1],
   prev:values[values.length-2]
  };
+
 }
 
 // STATISTICS
 
-function stats(){
+function updateStats(){
+
+ // Hanya hasil WIN / LOSE yang dihitung
 
  let scored=history.filter(x=>
   x.result==="WIN"||x.result==="LOSE"
@@ -619,83 +686,106 @@ function stats(){
  $("total").textContent=scored.length;
  $("wins").textContent=wins;
 
- $("accuracy").textContent=scored.length?
-  (wins/scored.length*100).toFixed(1)+"%":"—";
+ $("accuracy").textContent=
+  scored.length
+   ?(wins/scored.length*100).toFixed(1)+"%"
+   :"—";
+
 }
 
 // HISTORY
 
-function render(){
+function renderHistory(){
 
  let body=$("history");
+
  body.innerHTML="";
 
  if(!history.length){
-  body.innerHTML=
-   '<tr><td colspan="5" class="empty">Belum ada riwayat sinyal</td></tr>';
 
-  stats();
+  body.innerHTML=`
+   <tr>
+    <td colspan="5" class="empty">
+     Belum ada riwayat sinyal
+    </td>
+   </tr>
+  `;
+
+  updateStats();
   return;
+
  }
 
- history.slice(0,50).forEach(x=>{
+ history.slice(0,50).forEach(item=>{
 
   let tr=document.createElement("tr");
 
   let values=[
-   new Date(x.time).toLocaleTimeString("id-ID"),
-   x.pair,
-   x.tf,
-   x.signal,
-   x.result||"PENDING"
+   new Date(item.time).toLocaleTimeString("id-ID"),
+   item.pair,
+   item.tf,
+   item.signal,
+   item.result||"PENDING"
   ];
 
-  values.forEach((v,i)=>{
+  values.forEach((value,index)=>{
 
    let td=document.createElement("td");
 
-   if(i>=3){
+   if(index>=3){
 
-    let span=document.createElement("span");
-    span.className="tag ";
+    let tag=document.createElement("span");
 
-    if(i===3){
-     span.className+=
-      x.signal==="CALL"?"tag-call":
-      x.signal==="PUT"?"tag-put":"tag-wait";
+    tag.className="tag ";
+
+    if(index===3){
+
+     tag.className+=
+      item.signal==="BUY"
+       ?"tag-buy"
+       :"tag-sell";
+
     }else{
-     span.className+=
-      x.result==="WIN"?"tag-win":
-      x.result==="LOSE"?"tag-lose":"tag-pending";
+
+     tag.className+=
+      item.result==="WIN"
+       ?"tag-win"
+       :item.result==="LOSE"
+        ?"tag-lose"
+        :"tag-pending";
+
     }
 
-    span.textContent=v;
-    td.appendChild(span);
+    tag.textContent=value;
+
+    td.appendChild(tag);
 
    }else{
-    td.textContent=v;
+
+    td.textContent=value;
+
    }
 
    tr.appendChild(td);
+
   });
 
   body.appendChild(tr);
+
  });
 
- stats();
-}
+ updateStats();
 
-// RESET TIMER
-
-function stopTimer(){
- clearInterval(interval);
- clearTimeout(startTimeout);
-
- interval=null;
- startTimeout=null;
 }
 
 // TIMER
+
+function stopTimer(){
+
+ clearInterval(interval);
+ interval=null;
+
+}
 
 function tick(){
 
@@ -711,8 +801,11 @@ function tick(){
   "00:"+String(seconds).padStart(2,"0");
 
  if(remaining<=0){
+
   expire();
+
  }
+
 }
 
 function expire(){
@@ -724,23 +817,17 @@ function expire(){
  stopTimer();
 
  $("timer").textContent="00:00";
+
  $("signalStatus").textContent="EXPIRED";
+
  $("timerLabel").textContent="SIGNAL FINISHED";
 
- if(active.signal!=="WAIT"){
+ $("prompt").textContent=
+  "Waktu selesai. Silakan pilih hasil transaksi.";
 
-  $("prompt").textContent=
-   "Pilih hasil transaksi kamu.";
+ $("win").disabled=false;
+ $("lose").disabled=false;
 
-  $("win").disabled=false;
-  $("lose").disabled=false;
-
- }else{
-
-  $("prompt").textContent=
-   "WAIT: Tidak ada entry.";
-
- }
 }
 
 // RESULT
@@ -750,7 +837,6 @@ function result(value){
  if(
   !active||
   !active.expired||
-  active.signal==="WAIT"||
   active.result
  )return;
 
@@ -761,11 +847,14 @@ function result(value){
  );
 
  if(item){
+
   item.result=value;
+
  }
 
  save();
- render();
+
+ renderHistory();
 
  $("win").disabled=true;
  $("lose").disabled=true;
@@ -774,7 +863,31 @@ function result(value){
   "Hasil "+value+" berhasil disimpan.";
 
  $("status").textContent=
-  "Riwayat dan akurasi berhasil diperbarui.";
+  "Riwayat berhasil diperbarui.";
+
+}
+
+// RESET SIGNAL DISPLAY
+
+function resetSignal(){
+
+ stopTimer();
+
+ active=null;
+
+ $("signal").textContent="NO SIGNAL";
+ $("signal").className="signal no-signal";
+
+ $("signalStatus").textContent="NO SIGNAL";
+
+ $("reason").textContent="Menunggu hasil analisis.";
+
+ $("timerBox").classList.add("hidden");
+ $("prompt").classList.add("hidden");
+ $("results").classList.add("hidden");
+
+ $("timer").textContent="01:00";
+
 }
 
 // ANALYSIS
@@ -784,40 +897,50 @@ async function analyze(){
  if(busy)return;
 
  if(active&&!active.expired){
+
   $("status").textContent=
-   "Tunggu sampai sinyal sebelumnya berakhir.";
+   "Tunggu signal sebelumnya selesai.";
+
   return;
+
  }
 
  let api=$("api").value.trim();
 
  if(!api){
+
   $("status").textContent=
    "API Key harus diisi.";
+
   return;
+
  }
 
  busy=true;
+
  generation++;
 
- const currentGeneration=generation;
+ const current=generation;
 
  stopTimer();
 
  $("analyze").disabled=true;
+
  $("analyze").textContent="MENGANALISIS...";
 
  $("win").disabled=true;
  $("lose").disabled=true;
 
  $("signal").textContent="...";
- $("signal").className="signal wait";
+ $("signal").className="signal no-signal";
+
  $("signalStatus").textContent="LOADING";
+
  $("reason").textContent="Mengambil data market...";
 
- $("timer").textContent="01:00";
- $("timerLabel").textContent="SIGNAL VALIDITY";
- $("prompt").textContent="Menunggu hasil analisis.";
+ $("timerBox").classList.add("hidden");
+ $("prompt").classList.add("hidden");
+ $("results").classList.add("hidden");
 
  try{
 
@@ -836,31 +959,41 @@ async function analyze(){
   let response=await fetch(url);
 
   if(!response.ok){
+
    throw Error("HTTP error: "+response.status);
+
   }
 
   let data=await response.json();
 
   if(data.status==="error"||data.code){
+
    throw Error(
     data.message||"API gagal mengambil data."
    );
+
   }
 
   if(!data.values||data.values.length<35){
+
    throw Error("Data candle tidak mencukupi.");
+
   }
 
   let prices=data.values.slice().reverse()
    .map(x=>Number(x.close));
 
   if(prices.some(x=>!Number.isFinite(x))){
+
    throw Error("Data harga tidak valid.");
+
   }
 
   let fast=ema(prices,12);
   let slow=ema(prices,26);
+
   let strength=rsi(prices);
+
   let m=macd(prices);
 
   if(
@@ -868,7 +1001,9 @@ async function analyze(){
    !Number.isFinite(m.prev)||
    !Number.isFinite(strength)
   ){
+
    throw Error("Indikator gagal dihitung.");
+
   }
 
   let bullish=
@@ -877,117 +1012,184 @@ async function analyze(){
   let bearish=
    fast<slow&&m.now<m.prev;
 
-  let signal="WAIT";
-  let reason="Belum ada kondisi entry yang kuat.";
+  let signal=null;
+
+  let reason="";
 
   if(
    bullish&&
    strength>=52&&
    strength<=68
   ){
-   signal="CALL";
+
+   signal="BUY";
+
    reason="Tren bullish dan momentum mendukung.";
+
   }
 
-  if(
+  else if(
    bearish&&
-   strength<=48&&
-   strength>=32
+   strength>=32&&
+   strength<=48
   ){
-   signal="PUT";
+
+   signal="SELL";
+
    reason="Tren bearish dan momentum mendukung.";
+
   }
 
-  // Tampilkan sinyal terlebih dahulu
+  // =================================
+  // JIKA WAIT / NO SIGNAL
+  // =================================
+
+  if(!signal){
+
+   active=null;
+
+   $("signal").textContent="NO SIGNAL";
+
+   $("signal").className=
+    "signal no-signal";
+
+   $("signalStatus").textContent=
+    "NO SIGNAL";
+
+   $("signalPair").textContent=pair;
+
+   $("reason").textContent=
+    "Belum ada kondisi entry yang kuat. RSI "+
+    strength.toFixed(1);
+
+   // Tidak ada timer
+   $("timerBox").classList.add("hidden");
+
+   // Tidak ada tombol WIN / LOSE
+   $("prompt").classList.add("hidden");
+   $("results").classList.add("hidden");
+
+   // Tidak menyimpan WAIT ke history
+   $("status").textContent=
+    "Analisis selesai. Tidak ada signal.";
+
+   return;
+
+  }
+
+  // =================================
+  // JIKA BUY / SELL
+  // =================================
 
   let now=Date.now();
 
   let newSignal={
+
    id:String(now)+"-"+Math.random(),
+
    signal:signal,
-   end:null,
+
+   end:now+60000,
+
    expired:false,
+
    result:null
+
   };
 
   active=newSignal;
 
+  // Tampilkan signal
+
   $("signalPair").textContent=pair;
+
   $("signal").textContent=signal;
+
   $("signal").className=
    "signal "+signal.toLowerCase();
+
+  $("signalStatus").textContent="ACTIVE";
 
   $("reason").textContent=
    reason+" RSI "+strength.toFixed(1);
 
-  $("signalStatus").textContent="ACTIVE";
-
-  $("timer").textContent="01:00";
-
-  $("prompt").textContent=
-   signal==="WAIT"
-    ?"Tidak ada entry. Tunggu analisis berikutnya."
-    :"Sinyal berhasil dibuat. Timer akan segera dimulai.";
-
-  // Simpan riwayat
+  // Simpan hanya BUY / SELL
 
   history.unshift({
+
    id:newSignal.id,
+
    time:now,
+
    pair:pair,
+
    tf:$("tf").selectedOptions[0].textContent,
+
    signal:signal,
+
    result:null
+
   });
 
   history=history.slice(0,100);
 
   save();
-  render();
+
+  renderHistory();
+
+  // Timer hanya untuk signal valid
+
+  $("timerBox").classList.remove("hidden");
+
+  $("prompt").classList.remove("hidden");
+
+  $("results").classList.remove("hidden");
+
+  $("timer").textContent="01:00";
+
+  $("timerLabel").textContent="SIGNAL VALIDITY";
+
+  $("prompt").textContent=
+   "Tunggu 60 detik sebelum memilih WIN / LOSE.";
+
+  $("win").disabled=true;
+  $("lose").disabled=true;
 
   $("status").textContent=
-   "Analisis berhasil: "+pair;
+   "Signal "+signal+" berhasil dibuat: "+pair;
 
-  // TIMER BARU DIMULAI SETELAH SINYAL DITAMPILKAN
+  // Mulai timer setelah signal tampil
 
-  startTimeout=setTimeout(()=>{
-
-   if(
-    currentGeneration!==generation||
-    active!==newSignal
-   )return;
-
-   newSignal.end=Date.now()+60000;
-
-   $("prompt").textContent=
-    signal==="WAIT"
-     ?"WAIT: Tidak ada entry."
-     :"Tunggu 60 detik sebelum memilih WIN / LOSE.";
+  if(current===generation&&active===newSignal){
 
    tick();
 
    interval=setInterval(tick,200);
 
-  },500);
+  }
 
  }catch(e){
 
-  if(currentGeneration!==generation)return;
+  if(current!==generation)return;
 
   active=null;
+
   stopTimer();
 
   $("signal").textContent="ERROR";
-  $("signal").className="signal wait";
+
+  $("signal").className=
+   "signal no-signal";
+
   $("signalStatus").textContent="ERROR";
 
   $("reason").textContent=e.message;
-  $("timer").textContent="--:--";
 
-  $("timerLabel").textContent="ANALYSIS FAILED";
+  $("timerBox").classList.add("hidden");
 
-  $("prompt").textContent=
-   "Periksa API Key dan koneksi internet.";
+  $("prompt").classList.add("hidden");
+
+  $("results").classList.add("hidden");
 
   $("status").textContent=
    "Gagal mengambil data market.";
@@ -997,8 +1199,11 @@ async function analyze(){
   busy=false;
 
   $("analyze").disabled=false;
+
   $("analyze").textContent="ANALISIS LAGI";
+
  }
+
 }
 
 // EVENTS
@@ -1006,25 +1211,32 @@ async function analyze(){
 $("analyze").onclick=analyze;
 
 $("win").onclick=()=>result("WIN");
+
 $("lose").onclick=()=>result("LOSE");
 
 $("clear").onclick=()=>{
 
- if(confirm("Hapus semua riwayat?")){
+ if(confirm("Hapus semua riwayat signal?")){
 
   history=[];
+
   save();
-  render();
+
+  renderHistory();
 
   $("status").textContent=
-   "Semua riwayat berhasil dihapus.";
+   "Riwayat berhasil dihapus.";
+
  }
+
 };
 
-render();
+// INITIALIZE
+
+renderHistory();
 
 </script>
 
 </body>
- </html>
- 
+       </html>
+       
