@@ -44,7 +44,7 @@ input:focus,select:focus{border-color:var(--blue)}
 th{text-align:left;color:var(--muted);font-size:10px;padding:11px 7px;border-bottom:1px solid var(--border)}
 td{font-size:11px;padding:12px 7px;border-bottom:1px solid var(--border)}
 .tag{display:inline-block;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:bold}
-.tag-buy,.tag-win{background:#e5f6ef;color:#159b70}.tag-sell,.tag-lose{background:#fdebed;color:#dc5362}.tag-pending{background:#fff5df;color:#b78729}
+.tag-buy,.tag-win{background:#e5f6ef;color:#159b70}.tag-sell,.tag-lose{background:#fdebed;color:#dc5362}.tag-pending{background:#fff5df;color:#b78729}.tag-skip{background:#edf0f4;color:#7b8492}
 .empty{text-align:center;color:var(--muted);padding:25px}
 footer{font-size:10px;color:var(--muted);line-height:1.7;padding:8px 3px 25px}
 @media(max-width:380px){.container{padding:0 10px}.card{padding:15px}.stat{padding:12px 7px}.stat strong{font-size:19px}}
@@ -52,7 +52,7 @@ footer{font-size:10px;color:var(--muted);line-height:1.7;padding:8px 3px 25px}
 </head>
 <body>
 <header>
-  <div class="logo">AzureSignals <span>PRO</span></div>
+  <div class="logo">Pocket Signal <span>PRO</span></div>
   <div class="header-right"><div class="online">● ONLINE</div><button class="theme-btn" id="themeBtn" type="button">🌙 Dark</button></div>
 </header>
 <main class="container">
@@ -94,8 +94,8 @@ footer{font-size:10px;color:var(--muted);line-height:1.7;padding:8px 3px 25px}
 "use strict";
 const $ = id => document.getElementById(id);
 const STORAGE="pocket_signal_history_v6",THEME="pocket_signal_theme_v6";
-const SCAN_DELAY=60000,SIGNAL_DURATION=60000;
-let history=[],active=null,interval=null,scanTimeout=null,busy=false,botRunning=false,lastSignalCandle=null,requestController=null;
+const SCAN_DELAY=15000,SIGNAL_DURATION=60000;
+let history=[],active=null,interval=null,scanTimeout=null,resultTimeout=null,busy=false,botRunning=false,lastSignalCandle=null,requestController=null;
 
 function loadHistory(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"[]");history=Array.isArray(saved)?saved:[]}catch(e){history=[]}}
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify(history))}catch(e){$("status").textContent="Penyimpanan browser penuh atau tidak tersedia."}}
@@ -113,13 +113,19 @@ function renderHistory(){
   if(!history.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="empty";td.textContent="Belum ada riwayat signal";tr.appendChild(td);body.appendChild(tr);updateStats();return}
   history.slice(0,100).forEach(item=>{
     const tr=document.createElement("tr"),values=[new Date(item.time).toLocaleTimeString("id-ID"),item.pair,item.tf,item.signal,item.result||"PENDING"];
-    values.forEach((value,index)=>{const td=document.createElement("td");if(index>=3){const tag=document.createElement("span");tag.className="tag "+(index===3?(item.signal==="BUY"?"tag-buy":"tag-sell"):(item.result==="WIN"?"tag-win":item.result==="LOSE"?"tag-lose":"tag-pending"));tag.textContent=value;td.appendChild(tag)}else td.textContent=value;tr.appendChild(td)});body.appendChild(tr)
+    values.forEach((value,index)=>{const td=document.createElement("td");if(index>=3){const tag=document.createElement("span");tag.className="tag "+(index===3?(item.signal==="BUY"?"tag-buy":"tag-sell"):(item.result==="WIN"?"tag-win":item.result==="LOSE"?"tag-lose":item.result==="SKIPPED"?"tag-skip":"tag-pending"));tag.textContent=value;td.appendChild(tag)}else td.textContent=value;tr.appendChild(td)});body.appendChild(tr)
   });updateStats()
 }
 function updateBotDisplay(){$("botBtn").textContent=botRunning?"■ STOP BOT":"▶ MULAI BOT";$("botBtn").className=botRunning?"stop-btn":"start-btn";$("botDot").classList.toggle("active",botRunning);$("botState").textContent=botRunning?"BOT AKTIF":"BOT BERHENTI"}
 function stopTimer(){if(interval!==null){clearInterval(interval);interval=null}}
 function tick(){if(!active)return;const remaining=Math.max(0,active.end-Date.now()),seconds=Math.ceil(remaining/1000);$("timer").textContent="00:"+String(seconds).padStart(2,"0");if(remaining<=0)expire()}
-function expire(){if(!active||active.expired)return;active.expired=true;stopTimer();$("timer").textContent="00:00";$("signalStatus").textContent="EXPIRED";$("timerLabel").textContent="SIGNAL FINISHED";$("prompt").textContent="Waktu selesai. Silakan pilih hasil transaksi.";$("win").disabled=false;$("lose").disabled=false}
+function expire(){
+  if(!active||active.expired)return;
+  active.expired=true;stopTimer();$("timer").textContent="00:00";$("signalStatus").textContent="EXPIRED";$("timerLabel").textContent="SIGNAL FINISHED";
+  $("prompt").textContent="Pilih WIN atau LOSE dalam 45 detik. Jika tidak dipilih, signal dilewati otomatis.";
+  $("win").disabled=false;$("lose").disabled=false;
+  clearTimeout(resultTimeout);resultTimeout=setTimeout(()=>skipResult(),45000);
+}
 function resetDashboard(){stopTimer();active=null;$("signalPair").textContent=$("pair").value;$("signal").textContent="NO SIGNAL";$("signal").className="signal no-signal";$("signalStatus").textContent="NO SIGNAL";$("reason").textContent=botRunning?"Mencari signal berikutnya.":"Bot sedang berhenti.";$("timerBox").classList.add("hidden");$("prompt").classList.add("hidden");$("results").classList.add("hidden");$("timer").textContent="01:00";$("win").disabled=true;$("lose").disabled=true}
 
 function createSignal(direction,candleTime,details){
@@ -134,7 +140,17 @@ function createSignal(direction,candleTime,details){
 }
 function saveResult(value){
   if(!active||!active.expired||active.result)return;
-  active.result=value;const item=history.find(x=>x.id===active.id);if(item)item.result=value;save();renderHistory();resetDashboard();$("status").textContent="Hasil "+value+" tersimpan. Riwayat tetap aman.";if(botRunning)scheduleScan(3000)
+  clearTimeout(resultTimeout);active.result=value;
+  const item=history.find(x=>x.id===active.id);if(item)item.result=value;
+  save();renderHistory();resetDashboard();$("status").textContent="Hasil "+value+" tersimpan. Riwayat tetap aman.";
+  if(botRunning)scheduleScan(1500);
+}
+function skipResult(){
+  if(!active||!active.expired||active.result)return;
+  clearTimeout(resultTimeout);active.result="SKIPPED";
+  const item=history.find(x=>x.id===active.id);if(item)item.result="SKIPPED";
+  save();renderHistory();resetDashboard();$("status").textContent="Signal dilewati tanpa dihitung ke akurasi. Bot melanjutkan pemindaian.";
+  if(botRunning)scheduleScan(1500);
 }
 $("win").addEventListener("click",()=>saveResult("WIN"));$("lose").addEventListener("click",()=>saveResult("LOSE"));
 
