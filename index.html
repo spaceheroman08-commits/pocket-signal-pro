@@ -3,392 +3,247 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f6f8">
 <title>Pocket Signal Pro</title>
 
 <style>
-*{box-sizing:border-box}
-
 :root{
- --bg:#f3f5f7;
- --card:#fff;
- --text:#202a35;
- --muted:#87919b;
- --border:#e7ebef;
- --input:#f8fafb;
- --soft:#edf1f4;
- --green:#159b70;
- --red:#dc5362;
- --yellow:#d39b35;
+  --bg:#f5f6f8;
+  --card:#ffffff;
+  --text:#20242c;
+  --muted:#89909d;
+  --border:#e8eaf0;
+  --green:#159b70;
+  --red:#dc5362;
+  --blue:#4169e1;
+  --input:#f8f9fb;
 }
-
 body.dark{
- --bg:#101820;
- --card:#19232e;
- --text:#edf2f7;
- --muted:#8d9aa8;
- --border:#293744;
- --input:#111b25;
- --soft:#263442;
+  --bg:#11151c;
+  --card:#1b222d;
+  --text:#edf1f7;
+  --muted:#929cab;
+  --border:#2b3543;
+  --input:#151c26;
 }
-
+*{box-sizing:border-box}
 body{
- margin:0;
- padding-bottom:30px;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
- transition:.2s;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  transition:background .2s,color .2s;
 }
-
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+button:disabled{opacity:.4;cursor:not-allowed}
 header{
- background:var(--card);
- border-bottom:1px solid var(--border);
- padding:17px 20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
+  height:65px;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
 }
-
-.logo{
- font-size:17px;
- font-weight:800;
- letter-spacing:-.5px;
-}
-
-.logo span{color:var(--green)}
-
-.header-right{
- display:flex;
- align-items:center;
- gap:12px;
-}
-
-.online{
- color:var(--green);
- font-size:11px;
-}
-
+.logo{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.logo span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:12px}
+.online{font-size:10px;color:var(--green);font-weight:bold}
 .theme-btn{
- background:var(--soft);
- color:var(--text);
- padding:9px 11px;
- font-size:12px;
+  background:var(--input);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:9px 12px;
+  border-radius:9px;
+  font-size:11px;
 }
-
-.container{
- max-width:650px;
- margin:auto;
- padding:20px 15px;
-}
-
+.container{max-width:540px;margin:25px auto;padding:0 15px}
 .heading{margin-bottom:20px}
-
-.heading h1{
- font-size:24px;
- margin:0 0 5px;
-}
-
-.heading p{
- font-size:13px;
- color:var(--muted);
- margin:0;
-}
-
+.heading h1{font-size:23px;margin:0 0 6px}
+.heading p{font-size:12px;color:var(--muted);margin:0}
 .card{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:16px;
- padding:18px;
- margin-bottom:15px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:19px;
+  margin-bottom:14px;
 }
-
 .section-title{
- font-size:12px;
- font-weight:bold;
- letter-spacing:.7px;
- margin-bottom:16px;
+  font-size:10px;
+  letter-spacing:1.2px;
+  color:var(--muted);
+  font-weight:bold;
+  margin-bottom:18px;
 }
-
 label{
- display:block;
- font-size:12px;
- color:var(--muted);
- margin:13px 0 7px;
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin:14px 0 7px;
+  font-weight:bold;
 }
-
 input,select{
- width:100%;
- height:45px;
- padding:0 12px;
- border:1px solid var(--border);
- background:var(--input);
- color:var(--text);
- border-radius:10px;
- outline:none;
+  width:100%;
+  height:43px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--input);
+  color:var(--text);
+  padding:0 12px;
+  outline:none;
+  font-size:12px;
 }
-
-input:focus,select:focus{
- border-color:var(--green);
+input:focus,select:focus{border-color:var(--blue)}
+.start-btn,.stop-btn{
+  width:100%;
+  padding:14px;
+  border-radius:9px;
+  margin-top:20px;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  background:var(--blue);
 }
-
-button{
- border:0;
- border-radius:10px;
- padding:13px;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:disabled{
- opacity:.4;
- cursor:not-allowed;
-}
-
-.start-btn{
- width:100%;
- margin-top:18px;
- background:var(--green);
- color:white;
-}
-
-.stop-btn{
- width:100%;
- margin-top:18px;
- background:var(--red);
- color:white;
-}
-
-.status{
- font-size:11px;
- color:var(--muted);
- margin-top:12px;
- line-height:1.6;
-}
-
+.stop-btn{background:var(--red)}
 .bot-status{
- display:flex;
- align-items:center;
- gap:7px;
- font-size:11px;
- color:var(--muted);
- margin-top:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:17px;
+  font-size:10px;
+  font-weight:bold;
 }
-
 .dot{
- width:8px;
- height:8px;
- border-radius:50%;
- background:var(--muted);
+  width:8px;height:8px;
+  background:var(--red);
+  border-radius:50%;
 }
-
-.dot.active{
- background:var(--green);
- box-shadow:0 0 8px #159b7080;
+.dot.active{background:var(--green)}
+.status{
+  margin-top:12px;
+  padding:11px;
+  border-radius:8px;
+  background:var(--input);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
 }
-
-/* SIGNAL */
-
-.signal-card{
- text-align:center;
- padding:22px 18px;
-}
-
+.signal-card{text-align:center}
 .signal-top{
- display:flex;
- justify-content:space-between;
- font-size:11px;
- color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:var(--muted);
+  font-weight:bold;
 }
-
 .pair{
- font-size:18px;
- font-weight:bold;
- margin-top:25px;
+  font-size:17px;
+  font-weight:bold;
+  margin-top:25px;
 }
-
 .signal{
- font-size:47px;
- font-weight:800;
- margin:10px 0;
- letter-spacing:-2px;
+  font-size:34px;
+  font-weight:900;
+  margin:15px 0 10px;
 }
-
+.no-signal{color:var(--muted)}
 .buy{color:var(--green)}
 .sell{color:var(--red)}
-
-.no-signal{
- color:var(--muted);
- font-size:23px;
- letter-spacing:-.5px;
-}
-
 .signal-info{
- font-size:12px;
- color:var(--muted);
- line-height:1.6;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
 }
-
-/* TIMER */
-
 .timer-box{
- margin:22px 0;
- padding:18px 0;
- border-top:1px solid var(--border);
- border-bottom:1px solid var(--border);
+  margin:20px 0;
+  padding:18px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
 }
-
-.timer{
- font-size:40px;
- font-weight:800;
- font-variant-numeric:tabular-nums;
-}
-
+.timer{font-size:39px;font-weight:800;font-variant-numeric:tabular-nums}
 .timer-label{
- font-size:10px;
- color:var(--muted);
- letter-spacing:1px;
- margin-top:5px;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
 }
-
-.prompt{
- font-size:12px;
- color:var(--muted);
- margin-bottom:12px;
+.prompt{font-size:11px;color:var(--muted);margin-bottom:12px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.win,.lose{
+  padding:13px;
+  border-radius:9px;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
 }
-
-.results{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.win{
- background:var(--green);
- color:white;
-}
-
-.lose{
- background:var(--red);
- color:white;
-}
-
+.win{background:var(--green)}
+.lose{background:var(--red)}
 .hidden{display:none!important}
-
-/* STATISTICS */
-
 .stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
- margin-bottom:15px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:14px;
 }
-
 .stat{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:13px;
- padding:14px 10px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px 10px;
 }
-
-.stat small{
- color:var(--muted);
- font-size:10px;
-}
-
-.stat strong{
- display:block;
- font-size:23px;
- margin-top:7px;
-}
-
+.stat small{font-size:10px;color:var(--muted)}
+.stat strong{display:block;font-size:23px;margin-top:7px}
 .green{color:var(--green)}
-
-/* HISTORY */
-
 .history-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
 }
-
-.history-head h3{
- font-size:12px;
- margin:0;
-}
-
+.history-head h3{font-size:12px;margin:0}
 .clear{
- background:transparent;
- color:var(--muted);
- font-size:10px;
- padding:5px;
+  background:transparent;
+  color:var(--muted);
+  font-size:10px;
+  padding:7px;
 }
-
 .table-wrap{overflow-x:auto}
-
-table{
- width:100%;
- border-collapse:collapse;
- min-width:430px;
-}
-
+table{width:100%;border-collapse:collapse;min-width:390px}
 th{
- text-align:left;
- font-size:10px;
- color:var(--muted);
- padding:11px 7px;
- border-bottom:1px solid var(--border);
+  text-align:left;
+  color:var(--muted);
+  font-size:10px;
+  padding:11px 7px;
+  border-bottom:1px solid var(--border);
 }
-
 td{
- font-size:11px;
- padding:13px 7px;
- border-bottom:1px solid var(--border);
+  font-size:11px;
+  padding:12px 7px;
+  border-bottom:1px solid var(--border);
 }
-
 .tag{
- display:inline-block;
- padding:5px 8px;
- border-radius:6px;
- font-size:10px;
- font-weight:bold;
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:bold;
 }
-
-.tag-buy,.tag-win{
- background:#e5f6ef;
- color:#159b70;
-}
-
-.tag-sell,.tag-lose{
- background:#fdebed;
- color:#dc5362;
-}
-
-.tag-pending{
- background:#fff5df;
- color:#b78729;
-}
-
-.empty{
- text-align:center;
- color:var(--muted);
- padding:25px;
-}
-
+.tag-buy,.tag-win{background:#e5f6ef;color:#159b70}
+.tag-sell,.tag-lose{background:#fdebed;color:#dc5362}
+.tag-pending{background:#fff5df;color:#b78729}
+.empty{text-align:center;color:var(--muted);padding:25px}
 footer{
- font-size:10px;
- line-height:1.7;
- color:var(--muted);
- padding:5px 3px;
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.7;
+  padding:8px 3px 25px;
 }
-
 @media(max-width:380px){
- .stats{gap:5px}
- .stat{padding:12px 7px}
- .stat strong{font-size:19px}
- .logo{font-size:14px}
+  .container{padding:0 10px}
+  .card{padding:15px}
+  .stat{padding:12px 7px}
+  .stat strong{font-size:19px}
 }
 </style>
 </head>
@@ -396,941 +251,669 @@ footer{
 <body>
 
 <header>
- <div class="logo">
-  AzureSignals <span>PRO</span>
- </div>
-
- <div class="header-right">
-  <div class="online">● ONLINE</div>
-  <button class="theme-btn" id="themeBtn">🌙 Dark</button>
- </div>
+  <div class="logo">AzureSignals <span>PRO</span></div>
+  <div class="header-right">
+    <div class="online">● ONLINE</div>
+    <button class="theme-btn" id="themeBtn">🌙 Dark</button>
+  </div>
 </header>
 
 <main class="container">
 
- <div class="heading">
-  <h1>Dashboard</h1>
-  <p>Automatic market signal monitoring</p>
- </div>
-
- <!-- SETTINGS -->
-
- <section class="card">
-
-  <div class="section-title">MARKET SETTINGS</div>
-
-  <label>API KEY</label>
-  <input id="api" type="password"
-   placeholder="Masukkan Twelve Data API Key">
-
-  <label>TRADING PAIR</label>
-  <select id="pair">
-   <option>EUR/USD</option>
-   <option>GBP/USD</option>
-   <option>USD/JPY</option>
-   <option>AUD/USD</option>
-   <option>USD/CAD</option>
-   <option>EUR/JPY</option>
-   <option>GBP/JPY</option>
-   <option>XAU/USD</option>
-  </select>
-
-  <label>TIMEFRAME</label>
-  <select id="tf">
-   <option value="1min">M1</option>
-   <option value="5min">M5</option>
-   <option value="15min">M15</option>
-  </select>
-
-  <button class="start-btn" id="botBtn">
-   ▶ MULAI BOT
-  </button>
-
-  <div class="bot-status">
-   <span class="dot" id="botDot"></span>
-   <span id="botState">BOT BERHENTI</span>
+  <div class="heading">
+    <h1>Dashboard</h1>
+    <p>Automatic market signal monitoring</p>
   </div>
 
-  <div class="status" id="status">
-   Tekan MULAI BOT untuk memulai pencarian signal otomatis.
+  <section class="card">
+    <div class="section-title">MARKET SETTINGS</div>
+
+    <label for="api">TWELVE DATA API KEY</label>
+    <input id="api" type="password" placeholder="Masukkan API Key">
+
+    <label for="pair">TRADING PAIR</label>
+    <select id="pair">
+      <option value="EUR/USD">EUR/USD</option>
+      <option value="GBP/USD">GBP/USD</option>
+      <option value="USD/JPY">USD/JPY</option>
+      <option value="AUD/USD">AUD/USD</option>
+      <option value="USD/CAD">USD/CAD</option>
+      <option value="EUR/JPY">EUR/JPY</option>
+      <option value="GBP/JPY">GBP/JPY</option>
+      <option value="XAU/USD">XAU/USD</option>
+    </select>
+
+    <label for="tf">TIMEFRAME</label>
+    <select id="tf">
+      <option value="1min">M1</option>
+      <option value="5min">M5</option>
+      <option value="15min">M15</option>
+    </select>
+
+    <button class="start-btn" id="botBtn">▶ MULAI BOT</button>
+
+    <div class="bot-status">
+      <span class="dot" id="botDot"></span>
+      <span id="botState">BOT BERHENTI</span>
+    </div>
+
+    <div class="status" id="status">
+      Masukkan API Key kemudian tekan MULAI BOT.
+    </div>
+  </section>
+
+  <section class="card signal-card">
+    <div class="signal-top">
+      <span>LATEST SIGNAL</span>
+      <span id="signalStatus">NO SIGNAL</span>
+    </div>
+
+    <div class="pair" id="signalPair">EUR/USD</div>
+    <div class="signal no-signal" id="signal">NO SIGNAL</div>
+
+    <div class="signal-info" id="reason">
+      Menunggu bot dimulai.
+    </div>
+
+    <div class="timer-box hidden" id="timerBox">
+      <div class="timer" id="timer">01:00</div>
+      <div class="timer-label" id="timerLabel">SIGNAL VALIDITY</div>
+    </div>
+
+    <div class="prompt hidden" id="prompt">
+      Tunggu waktu signal selesai.
+    </div>
+
+    <div class="results hidden" id="results">
+      <button class="win" id="win" disabled>✓ WIN</button>
+      <button class="lose" id="lose" disabled>✕ LOSE</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <small>TOTAL</small>
+      <strong id="total">0</strong>
+    </div>
+    <div class="stat">
+      <small>WIN</small>
+      <strong class="green" id="wins">0</strong>
+    </div>
+    <div class="stat">
+      <small>WIN RATE</small>
+      <strong id="accuracy">—</strong>
+    </div>
   </div>
 
- </section>
+  <section class="card">
+    <div class="history-head">
+      <h3>SIGNAL HISTORY</h3>
+      <button class="clear" id="clear">HAPUS RIWAYAT</button>
+    </div>
 
- <!-- SIGNAL -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>TIME</th>
+            <th>PAIR</th>
+            <th>TF</th>
+            <th>SIGNAL</th>
+            <th>RESULT</th>
+          </tr>
+        </thead>
+        <tbody id="history">
+          <tr>
+            <td colspan="5" class="empty">Belum ada riwayat signal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
- <section class="card signal-card">
-
-  <div class="signal-top">
-   <span>LATEST SIGNAL</span>
-   <span id="signalStatus">NO SIGNAL</span>
-  </div>
-
-  <div class="pair" id="signalPair">EUR/USD</div>
-
-  <div class="signal no-signal" id="signal">
-   NO SIGNAL
-  </div>
-
-  <div class="signal-info" id="reason">
-   Menunggu bot dimulai.
-  </div>
-
-  <div class="timer-box hidden" id="timerBox">
-
-   <div class="timer" id="timer">01:00</div>
-
-   <div class="timer-label" id="timerLabel">
-    SIGNAL VALIDITY
-   </div>
-
-  </div>
-
-  <div class="prompt hidden" id="prompt">
-   Tunggu waktu signal selesai.
-  </div>
-
-  <div class="results hidden" id="results">
-
-   <button class="win" id="win" disabled>
-    ✓ WIN
-   </button>
-
-   <button class="lose" id="lose" disabled>
-    ✕ LOSE
-   </button>
-
-  </div>
-
- </section>
-
- <!-- STATISTICS -->
-
- <div class="stats">
-
-  <div class="stat">
-   <small>TOTAL</small>
-   <strong id="total">0</strong>
-  </div>
-
-  <div class="stat">
-   <small>WIN</small>
-   <strong class="green" id="wins">0</strong>
-  </div>
-
-  <div class="stat">
-   <small>WIN RATE</small>
-   <strong id="accuracy">—</strong>
-  </div>
-
- </div>
-
- <!-- HISTORY -->
-
- <section class="card">
-
-  <div class="history-head">
-   <h3>SIGNAL HISTORY</h3>
-   <button class="clear" id="clear">HAPUS</button>
-  </div>
-
-  <div class="table-wrap">
-
-   <table>
-    <thead>
-     <tr>
-      <th>TIME</th>
-      <th>PAIR</th>
-      <th>TF</th>
-      <th>SIGNAL</th>
-      <th>RESULT</th>
-     </tr>
-    </thead>
-
-    <tbody id="history">
-     <tr>
-      <td colspan="5" class="empty">
-       Belum ada riwayat sinyal
-      </td>
-     </tr>
-    </tbody>
-   </table>
-
-  </div>
-
- </section>
-
- <footer>
-  Menggunakan EMA 12/26, RSI 14 dan momentum MACD.
-  Data market bersumber dari Twelve Data, bukan feed
-  resmi Pocket Option. NO SIGNAL tidak masuk history.
-  WIN/LOSE dicatat secara manual. Signal tidak menjamin
-  profit. Pengujian disarankan menggunakan akun demo.
- </footer>
+  <footer>
+    Menggunakan EMA 12/26, RSI 14 dan MACD momentum.
+    Data market menggunakan Twelve Data API, bukan feed resmi Pocket Option.
+    Hasil WIN/LOSE dicatat secara manual. Signal tidak menjamin profit.
+    Gunakan akun demo untuk pengujian.
+  </footer>
 
 </main>
 
 <script>
+"use strict";
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const STORAGE="pocket_signal_history_v6";
-const THEME="pocket_signal_theme_v6";
+const STORAGE = "pocket_signal_history_v6";
+const THEME = "pocket_signal_theme_v6";
 
-const SCAN_DELAY=60000;
-const SIGNAL_DURATION=60000;
+const SCAN_DELAY = 60000;
+const SIGNAL_DURATION = 60000;
 
-let history=[];
-let active=null;
-let interval=null;
-let scanTimeout=null;
+let history = [];
+let active = null;
+let interval = null;
+let scanTimeout = null;
+let busy = false;
+let botRunning = false;
+let lastSignalCandle = null;
+let requestController = null;
 
-let busy=false;
-let botRunning=false;
-let lastSignalCandle=null;
+// STORAGE
 
-// =================================
-// THEME
-// =================================
-
-function setTheme(theme){
-
- document.body.classList.toggle(
-  "dark",theme==="dark"
- );
-
- $("themeBtn").textContent=
-  theme==="dark"?"☀️ Light":"🌙 Dark";
-
- localStorage.setItem(THEME,theme);
-
-}
-
-setTheme(localStorage.getItem(THEME)||"light");
-
-$("themeBtn").onclick=()=>{
-
- const dark=document.body.classList.contains("dark");
-
- setTheme(dark?"light":"dark");
-
-};
-
-// =================================
-// HISTORY STORAGE
-// =================================
-
-try{
-
- history=JSON.parse(
-  localStorage.getItem(STORAGE)||"[]"
- );
-
- if(!Array.isArray(history))history=[];
-
-}catch(e){
-
- history=[];
-
+function loadHistory(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE) || "[]");
+    history = Array.isArray(saved) ? saved : [];
+  }catch(e){
+    history = [];
+  }
 }
 
 function save(){
-
- localStorage.setItem(
-  STORAGE,JSON.stringify(history)
- );
-
+  try{
+    localStorage.setItem(STORAGE, JSON.stringify(history));
+  }catch(e){
+    $("status").textContent =
+      "Penyimpanan browser penuh atau tidak tersedia.";
+  }
 }
 
-// =================================
+// THEME
+
+function setTheme(theme){
+  document.body.classList.toggle("dark", theme === "dark");
+  $("themeBtn").textContent =
+    theme === "dark" ? "☀️ Light" : "🌙 Dark";
+
+  try{
+    localStorage.setItem(THEME, theme);
+  }catch(e){}
+}
+
+function initTheme(){
+  let theme = "light";
+  try{
+    theme = localStorage.getItem(THEME) || "light";
+  }catch(e){}
+  setTheme(theme);
+}
+
+$("themeBtn").addEventListener("click", () => {
+  const dark = document.body.classList.contains("dark");
+  setTheme(dark ? "light" : "dark");
+});
+
 // INDICATORS
-// =================================
 
-function ema(data,period){
+function ema(data, period){
+  if(data.length < period) return null;
 
- let k=2/(period+1);
+  const k = 2 / (period + 1);
+  let value = data.slice(0,period)
+    .reduce((a,b)=>a+b,0) / period;
 
- let value=data.slice(0,period)
-  .reduce((a,b)=>a+b,0)/period;
-
- for(let i=period;i<data.length;i++){
-
-  value=data[i]*k+value*(1-k);
-
- }
-
- return value;
-
+  for(let i=period;i<data.length;i++){
+    value = data[i]*k + value*(1-k);
+  }
+  return value;
 }
 
-function rsi(data,period=14){
+function rsi(data, period=14){
+  if(data.length < period+1) return null;
 
- let gain=0;
- let loss=0;
+  let gain=0, loss=0;
 
- for(let i=data.length-period;i<data.length;i++){
+  for(let i=data.length-period;i<data.length;i++){
+    const change=data[i]-data[i-1];
+    if(change>0) gain+=change;
+    else loss-=change;
+  }
 
-  let change=data[i]-data[i-1];
+  if(loss===0) return gain===0 ? 50 : 100;
 
-  if(change>0)gain+=change;
-  else loss-=change;
+  const avgGain=gain/period;
+  const avgLoss=loss/period;
 
- }
-
- if(loss===0)return 100;
-
- return 100-(100/(1+(gain/period)/(loss/period)));
-
+  return 100-(100/(1+avgGain/avgLoss));
 }
 
 function macd(data){
+  if(data.length < 35) return null;
 
- let values=[];
+  const now=ema(data,12)-ema(data,26);
+  const previousData=data.slice(0,-1);
+  const previous=ema(previousData,12)-ema(previousData,26);
 
- for(let i=25;i<data.length;i++){
-
-  let part=data.slice(0,i+1);
-
-  values.push(
-   ema(part,12)-ema(part,26)
-  );
-
- }
-
- return{
-  now:values[values.length-1],
-  prev:values[values.length-2]
- };
-
+  return {now,previous};
 }
 
-// =================================
-// STATISTICS
-// =================================
+// HISTORY
 
 function updateStats(){
+  const scored=history.filter(x =>
+    x.result==="WIN" || x.result==="LOSE"
+  );
 
- let scored=history.filter(x=>
-  x.result==="WIN"||x.result==="LOSE"
- );
+  const wins=scored.filter(x=>x.result==="WIN").length;
 
- let wins=scored.filter(x=>
-  x.result==="WIN"
- ).length;
+  $("total").textContent=scored.length;
+  $("wins").textContent=wins;
 
- $("total").textContent=scored.length;
-
- $("wins").textContent=wins;
-
- $("accuracy").textContent=
-  scored.length
-   ?(wins/scored.length*100).toFixed(1)+"%"
-   :"—";
-
+  $("accuracy").textContent=scored.length
+    ? (wins/scored.length*100).toFixed(1)+"%"
+    : "—";
 }
-
-// =================================
-// RENDER HISTORY
-// =================================
 
 function renderHistory(){
+  const body=$("history");
+  body.replaceChildren();
 
- let body=$("history");
+  if(!history.length){
+    const tr=document.createElement("tr");
+    const td=document.createElement("td");
+    td.colSpan=5;
+    td.className="empty";
+    td.textContent="Belum ada riwayat signal";
+    tr.appendChild(td);
+    body.appendChild(tr);
+    updateStats();
+    return;
+  }
 
- body.innerHTML="";
+  history.slice(0,100).forEach(item=>{
+    const tr=document.createElement("tr");
 
- if(!history.length){
+    const time=new Date(item.time).toLocaleTimeString("id-ID");
+    const values=[
+      time,
+      item.pair,
+      item.tf,
+      item.signal,
+      item.result || "PENDING"
+    ];
 
-  body.innerHTML=`
-   <tr>
-    <td colspan="5" class="empty">
-     Belum ada riwayat sinyal
-    </td>
-   </tr>
-  `;
+    values.forEach((value,index)=>{
+      const td=document.createElement("td");
 
-  updateStats();
-  return;
+      if(index>=3){
+        const tag=document.createElement("span");
+        tag.className="tag ";
 
- }
+        if(index===3){
+          tag.className += item.signal==="BUY"
+            ? "tag-buy" : "tag-sell";
+        }else{
+          tag.className += item.result==="WIN"
+            ? "tag-win"
+            : item.result==="LOSE"
+            ? "tag-lose" : "tag-pending";
+        }
 
- history.slice(0,50).forEach(item=>{
+        tag.textContent=value;
+        td.appendChild(tag);
+      }else{
+        td.textContent=value;
+      }
 
-  let tr=document.createElement("tr");
+      tr.appendChild(td);
+    });
 
-  let values=[
-   new Date(item.time).toLocaleTimeString("id-ID"),
-   item.pair,
-   item.tf,
-   item.signal,
-   item.result||"PENDING"
-  ];
-
-  values.forEach((value,index)=>{
-
-   let td=document.createElement("td");
-
-   if(index>=3){
-
-    let tag=document.createElement("span");
-
-    tag.className="tag ";
-
-    if(index===3){
-
-     tag.className+=
-      item.signal==="BUY"
-       ?"tag-buy"
-       :"tag-sell";
-
-    }else{
-
-     tag.className+=
-      item.result==="WIN"
-       ?"tag-win"
-       :item.result==="LOSE"
-        ?"tag-lose"
-        :"tag-pending";
-
-    }
-
-    tag.textContent=value;
-
-    td.appendChild(tag);
-
-   }else{
-
-    td.textContent=value;
-
-   }
-
-   tr.appendChild(td);
-
+    body.appendChild(tr);
   });
 
-  body.appendChild(tr);
-
- });
-
- updateStats();
-
+  updateStats();
 }
 
-// =================================
 // BOT DISPLAY
-// =================================
 
 function updateBotDisplay(){
+  $("botBtn").textContent=botRunning
+    ? "■ STOP BOT" : "▶ MULAI BOT";
 
- $("botBtn").textContent=
-  botRunning?"■ STOP BOT":"▶ MULAI BOT";
+  $("botBtn").className=botRunning
+    ? "stop-btn" : "start-btn";
 
- $("botBtn").className=
-  botRunning?"stop-btn":"start-btn";
+  $("botDot").classList.toggle("active",botRunning);
 
- $("botDot").classList.toggle(
-  "active",botRunning
- );
-
- $("botState").textContent=
-  botRunning?"BOT AKTIF":"BOT BERHENTI";
-
+  $("botState").textContent=botRunning
+    ? "BOT AKTIF" : "BOT BERHENTI";
 }
 
-// =================================
 // TIMER
-// =================================
 
 function stopTimer(){
-
- clearInterval(interval);
-
- interval=null;
-
+  if(interval!==null){
+    clearInterval(interval);
+    interval=null;
+  }
 }
 
 function tick(){
+  if(!active) return;
 
- if(!active)return;
+  const remaining=Math.max(0,active.end-Date.now());
+  const seconds=Math.ceil(remaining/1000);
 
- let remaining=Math.max(
-  0,active.end-Date.now()
- );
+  $("timer").textContent=
+    "00:"+String(seconds).padStart(2,"0");
 
- let seconds=Math.ceil(remaining/1000);
-
- $("timer").textContent=
-  "00:"+String(seconds).padStart(2,"0");
-
- if(remaining<=0){
-
-  expire();
-
- }
-
+  if(remaining<=0) expire();
 }
 
 function expire(){
+  if(!active || active.expired) return;
 
- if(!active||active.expired)return;
+  active.expired=true;
+  stopTimer();
 
- active.expired=true;
+  $("timer").textContent="00:00";
+  $("signalStatus").textContent="EXPIRED";
+  $("timerLabel").textContent="SIGNAL FINISHED";
+  $("prompt").textContent=
+    "Waktu selesai. Silakan pilih hasil transaksi.";
 
- stopTimer();
-
- $("timer").textContent="00:00";
-
- $("signalStatus").textContent="EXPIRED";
-
- $("timerLabel").textContent="SIGNAL FINISHED";
-
- $("prompt").textContent=
-  "Waktu selesai. Pilih hasil transaksi kamu.";
-
- $("win").disabled=false;
-
- $("lose").disabled=false;
-
+  $("win").disabled=false;
+  $("lose").disabled=false;
 }
 
-// =================================
-// RESET AFTER RESULT
-// =================================
+// DASHBOARD
 
 function resetDashboard(){
-
- stopTimer();
-
- active=null;
-
- $("signalPair").textContent=$("pair").value;
-
- $("signal").textContent="NO SIGNAL";
-
- $("signal").className="signal no-signal";
-
- $("signalStatus").textContent="NO SIGNAL";
-
- $("reason").textContent=
-  botRunning
-   ?"Mencari signal berikutnya secara otomatis."
-   :"Bot sedang berhenti.";
-
- $("timerBox").classList.add("hidden");
-
- $("prompt").classList.add("hidden");
-
- $("results").classList.add("hidden");
-
- $("timer").textContent="01:00";
-
- $("win").disabled=true;
-
- $("lose").disabled=true;
-
-}
-
-// =================================
-// SAVE RESULT
-// =================================
-
-function result(value){
-
- if(
-  !active||
-  !active.expired||
-  active.result
- )return;
-
- active.result=value;
-
- let item=history.find(x=>
-  x.id===active.id
- );
-
- if(item){
-
-  item.result=value;
-
- }
-
- save();
-
- renderHistory();
-
- resetDashboard();
-
- $("status").textContent=
-  "Hasil "+value+" tersimpan. Mencari signal berikutnya...";
-
- // Otomatis lanjut mencari signal
-
- if(botRunning){
-
-  scheduleScan(3000);
-
- }
-
-}
-
-// =================================
-// SCHEDULE NEXT SCAN
-// =================================
-
-function scheduleScan(delay=SCAN_DELAY){
-
- clearTimeout(scanTimeout);
-
- if(!botRunning||active||busy)return;
-
- scanTimeout=setTimeout(()=>{
-
-  scanMarket();
-
- },delay);
-
-}
-
-// =================================
-// ANALYZE MARKET
-// =================================
-
-async function scanMarket(){
-
- if(!botRunning||busy||active)return;
-
- busy=true;
-
- $("status").textContent=
-  "Sedang mengambil data market...";
-
- try{
-
-  let pair=$("pair").value;
-  let tf=$("tf").value;
-  let api=$("api").value.trim();
-
-  if(!api){
-
-   throw Error("API Key belum diisi.");
-
-  }
-
-  let url=new URL(
-   "https://api.twelvedata.com/time_series"
-  );
-
-  url.searchParams.set("symbol",pair);
-  url.searchParams.set("interval",tf);
-  url.searchParams.set("outputsize","100");
-  url.searchParams.set("apikey",api);
-
-  let response=await fetch(url);
-
-  if(!response.ok){
-
-   throw Error("HTTP error: "+response.status);
-
-  }
-
-  let data=await response.json();
-
-  if(data.status==="error"||data.code){
-
-   throw Error(
-    data.message||"Gagal mengambil data market."
-   );
-
-  }
-
-  if(!data.values||data.values.length<36){
-
-   throw Error("Data candle tidak mencukupi.");
-
-  }
-
-  // Gunakan candle yang sudah selesai.
-  // values[0] adalah candle terbaru yang mungkin masih berjalan.
-
-  let candle=data.values[1];
-
-  let candleKey=candle.datetime;
-
-  let prices=data.values.slice(1)
-   .reverse()
-   .map(x=>Number(x.close));
-
-  if(prices.some(x=>!Number.isFinite(x))){
-
-   throw Error("Data harga tidak valid.");
-
-  }
-
-  let fast=ema(prices,12);
-  let slow=ema(prices,26);
-
-  let strength=rsi(prices);
-
-  let m=macd(prices);
-
-  if(
-   !Number.isFinite(m.now)||
-   !Number.isFinite(m.prev)||
-   !Number.isFinite(strength)
-  ){
-
-   throw Error("Indikator gagal dihitung.");
-
-  }
-
-  let bullish=
-   fast>slow&&
-   m.now>m.prev;
-
-  let bearish=
-   fast<slow&&
-   m.now<m.prev;
-
-  let signal=null;
-  let reason="";
-
-  if(
-   bullish&&
-   strength>=52&&
-   strength<=68
-  ){
-
-   signal="BUY";
-
-   reason="Tren bullish dan momentum mendukung.";
-
-  }
-
-  else if(
-   bearish&&
-   strength>=32&&
-   strength<=48
-  ){
-
-   signal="SELL";
-
-   reason="Tren bearish dan momentum mendukung.";
-
-  }
-
-  // =================================
-  // NO SIGNAL
-  // =================================
-
-  if(!signal){
-
-   $("signalPair").textContent=pair;
-
-   $("signal").textContent="NO SIGNAL";
-
-   $("signal").className="signal no-signal";
-
-   $("signalStatus").textContent="SEARCHING";
-
-   $("reason").textContent=
-    "Belum ada kondisi entry yang kuat. RSI "+
-    strength.toFixed(1);
-
-   $("timerBox").classList.add("hidden");
-
-   $("prompt").classList.add("hidden");
-
-   $("results").classList.add("hidden");
-
-   $("status").textContent=
-    "Belum ada signal. Pencarian otomatis dilanjutkan.";
-
-   scheduleScan();
-
-   return;
-
-  }
-
-  // =================================
-  // PREVENT DUPLICATE CANDLE SIGNAL
-  // =================================
-
-  if(candleKey===lastSignalCandle){
-
-   $("signalPair").textContent=pair;
-
-   $("signal").textContent="NO SIGNAL";
-
-   $("signal").className="signal no-signal";
-
-   $("signalStatus").textContent="SEARCHING";
-
-   $("reason").textContent=
-    "Menunggu candle berikutnya untuk signal baru.";
-
-   $("timerBox").classList.add("hidden");
-
-   $("prompt").classList.add("hidden");
-
-   $("results").classList.add("hidden");
-
-   $("status").textContent=
-    "Candle sudah pernah menghasilkan signal. Menunggu candle baru.";
-
-   scheduleScan();
-
-   return;
-
-  }
-
-  // =================================
-  // CREATE BUY / SELL SIGNAL
-  // =================================
-
-  let now=Date.now();
-
-  let newSignal={
-
-   id:String(now)+"-"+Math.random(),
-
-   signal:signal,
-
-   end:now+SIGNAL_DURATION,
-
-   expired:false,
-
-   result:null,
-
-   candle:candleKey
-
-  };
-
-  active=newSignal;
-
-  lastSignalCandle=candleKey;
-
-  $("signalPair").textContent=pair;
-
-  $("signal").textContent=signal;
-
-  $("signal").className=
-   "signal "+signal.toLowerCase();
-
-  $("signalStatus").textContent="ACTIVE";
-
-  $("reason").textContent=
-   reason+" RSI "+strength.toFixed(1);
-
-  // Save only BUY / SELL
-
-  history.unshift({
-
-   id:newSignal.id,
-
-   time:now,
-
-   pair:pair,
-
-   tf:$("tf").selectedOptions[0].textContent,
-
-   signal:signal,
-
-   result:null
-
-  });
-
-  history=history.slice(0,100);
-
-  save();
-
-  renderHistory();
-
-  // Show timer and result buttons
-
-  $("timerBox").classList.remove("hidden");
-
-  $("prompt").classList.remove("hidden");
-
-  $("results").classList.remove("hidden");
+  stopTimer();
+  active=null;
+
+  $("signalPair").textContent=$("pair").value;
+  $("signal").textContent="NO SIGNAL";
+  $("signal").className="signal no-signal";
+  $("signalStatus").textContent="NO SIGNAL";
+
+  $("reason").textContent=botRunning
+    ? "Mencari signal berikutnya."
+    : "Bot sedang berhenti.";
+
+  $("timerBox").classList.add("hidden");
+  $("prompt").classList.add("hidden");
+  $("results").classList.add("hidden");
 
   $("timer").textContent="01:00";
+  $("win").disabled=true;
+  $("lose").disabled=true;
+}
 
+// SIGNAL
+
+function createSignal(direction, candleTime, details){
+  if(!botRunning || active) return;
+
+  const id=Date.now().toString();
+
+  active={
+    id,
+    signal:direction,
+    pair:$("pair").value,
+    tf:$("tf").value,
+    end:Date.now()+SIGNAL_DURATION,
+    expired:false,
+    result:null
+  };
+
+  lastSignalCandle=candleTime;
+
+  const item={
+    id,
+    time:Date.now(),
+    pair:active.pair,
+    tf:active.tf,
+    signal:direction,
+    result:null
+  };
+
+  history.unshift(item);
+  save();
+  renderHistory();
+
+  $("signalPair").textContent=active.pair;
+  $("signal").textContent=direction;
+  $("signal").className="signal "+(direction==="BUY"?"buy":"sell");
+  $("signalStatus").textContent="ACTIVE";
+
+  $("reason").textContent=details;
+
+  $("timerBox").classList.remove("hidden");
+  $("prompt").classList.remove("hidden");
+  $("results").classList.remove("hidden");
+
+  $("prompt").textContent="Tunggu sampai countdown selesai.";
   $("timerLabel").textContent="SIGNAL VALIDITY";
 
-  $("prompt").textContent=
-   "Tunggu 60 detik sebelum memilih WIN / LOSE.";
-
   $("win").disabled=true;
-
   $("lose").disabled=true;
 
   $("status").textContent=
-   "Signal "+signal+" berhasil dibuat: "+pair;
-
-  // Start timer
+    "Signal "+direction+" berhasil dibuat untuk "+active.pair+".";
 
   tick();
-
-  interval=setInterval(tick,200);
-
- }catch(e){
-
-  $("status").textContent=
-   "Kesalahan: "+e.message+
-   " | Mencoba kembali otomatis.";
-
-  $("signalStatus").textContent="CONNECTION";
-
-  // Retry after 60 seconds
-
-  scheduleScan();
-
- }finally{
-
-  busy=false;
-
- }
-
+  interval=setInterval(tick,250);
 }
 
-// =================================
-// START / STOP BOT
-// =================================
+// RESULT
 
-function startBot(){
+function saveResult(value){
+  if(!active || !active.expired || active.result) return;
 
- if(botRunning)return;
+  active.result=value;
 
- if(!$("api").value.trim()){
+  const item=history.find(x=>x.id===active.id);
+  if(item) item.result=value;
+
+  save();
+  renderHistory();
+
+  resetDashboard();
 
   $("status").textContent=
-   "Masukkan API Key terlebih dahulu.";
+    "Hasil "+value+" tersimpan. Riwayat tetap aman.";
 
-  $("api").focus();
+  if(botRunning){
+    scheduleScan(3000);
+  }
+}
 
-  return;
+$("win").addEventListener("click",()=>saveResult("WIN"));
+$("lose").addEventListener("click",()=>saveResult("LOSE"));
 
- }
+// MARKET SCAN
 
- botRunning=true;
+async function scanMarket(){
+  if(!botRunning || busy || active) return;
 
- updateBotDisplay();
+  const api=$("api").value.trim();
 
- resetDashboard();
+  if(!api){
+    $("status").textContent="Masukkan Twelve Data API Key terlebih dahulu.";
+    stopBot();
+    return;
+  }
 
- $("status").textContent=
-  "Bot aktif. Memulai pencarian signal...";
+  busy=true;
+  scanTimeout=null;
+  $("status").textContent="Mengambil data market...";
 
- // First scan immediately
+  requestController=new AbortController();
 
- scanMarket();
+  try{
+    const pair=$("pair").value;
+    const timeframe=$("tf").value;
 
+    const url=new URL("https://api.twelvedata.com/time_series");
+    url.searchParams.set("symbol",pair);
+    url.searchParams.set("interval",timeframe);
+    url.searchParams.set("outputsize","100");
+    url.searchParams.set("apikey",api);
+
+    const response=await fetch(url.toString(),{
+      signal:requestController.signal
+    });
+
+    if(!response.ok){
+      throw new Error("HTTP "+response.status);
+    }
+
+    const data=await response.json();
+
+    if(data.status==="error" || !data.values){
+      throw new Error(data.message || "Data market tidak tersedia.");
+    }
+
+    if(!botRunning) return;
+
+    const candles=data.values.slice().reverse();
+    const closes=candles.map(x=>Number(x.close));
+
+    if(closes.length<35 || closes.some(x=>!Number.isFinite(x))){
+      throw new Error("Data candle belum mencukupi.");
+    }
+
+    const candleTime=candles[candles.length-1].datetime;
+
+    if(candleTime===lastSignalCandle){
+      $("status").textContent=
+        "Menunggu candle baru agar tidak membuat signal berulang.";
+      return;
+    }
+
+    const fast=ema(closes,12);
+    const slow=ema(closes,26);
+    const strength=rsi(closes,14);
+    const momentum=macd(closes);
+
+    if(fast===null || slow===null || strength===null || !momentum){
+      throw new Error("Indikator belum siap.");
+    }
+
+    let direction=null;
+    let explanation="";
+
+    const bullish =
+      fast>slow &&
+      strength>=50 &&
+      strength<=68 &&
+      momentum.now>momentum.previous &&
+      momentum.now>0;
+
+    const bearish =
+      fast<slow &&
+      strength<=50 &&
+      strength>=32 &&
+      momentum.now<momentum.previous &&
+      momentum.now<0;
+
+    if(bullish){
+      direction="BUY";
+      explanation="EMA bullish, RSI mendukung, MACD menguat.";
+    }else if(bearish){
+      direction="SELL";
+      explanation="EMA bearish, RSI mendukung, MACD melemah.";
+    }
+
+    if(direction){
+      createSignal(direction,candleTime,explanation);
+    }else{
+      $("status").textContent=
+        "Belum ada kondisi yang memenuhi strategi. Scan berikutnya menunggu.";
+    }
+
+  }catch(error){
+    if(error.name!=="AbortError"){
+      $("status").textContent="Gagal mengambil data: "+error.message;
+    }
+  }finally{
+    busy=false;
+    requestController=null;
+
+    if(botRunning && !active && !scanTimeout){
+      scheduleScan(SCAN_DELAY);
+    }
+  }
+}
+
+// SCHEDULER
+
+function scheduleScan(delay=SCAN_DELAY){
+  clearTimeout(scanTimeout);
+  scanTimeout=null;
+
+  if(!botRunning || active || busy) return;
+
+  scanTimeout=setTimeout(()=>{
+    scanTimeout=null;
+    scanMarket();
+  },delay);
+}
+
+// START / STOP
+
+function startBot(){
+  if(botRunning) return;
+
+  if(!$("api").value.trim()){
+    $("status").textContent="API Key wajib diisi sebelum memulai bot.";
+    $("api").focus();
+    return;
+  }
+
+  botRunning=true;
+  updateBotDisplay();
+
+  $("status").textContent=
+    "Bot aktif. Menyiapkan pemindaian market pertama...";
+
+  if(!active){
+    resetDashboard();
+  }
+
+  scheduleScan(1500);
 }
 
 function stopBot(){
+  botRunning=false;
 
- botRunning=false;
+  clearTimeout(scanTimeout);
+  scanTimeout=null;
 
- clearTimeout(scanTimeout);
+  if(requestController){
+    requestController.abort();
+  }
 
- updateBotDisplay
+  updateBotDisplay();
+
+  $("status").textContent=
+    "Bot dihentikan. Riwayat signal tetap tersimpan.";
+
+  if(!active){
+    $("reason").textContent="Bot sedang berhenti.";
+  }
+}
+
+$("botBtn").addEventListener("click",()=>{
+  if(botRunning) stopBot();
+  else startBot();
+});
+
+// CLEAR HISTORY
+
+$("clear").addEventListener("click",()=>{
+  if(!confirm("Hapus seluruh riwayat signal?")) return;
+
+  history=[];
+  save();
+  renderHistory();
+
+  $("status").textContent="Riwayat berhasil dihapus.";
+});
+
+// SETTINGS
+
+$("pair").addEventL
