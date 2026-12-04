@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f6f8">
+<title>Pocket Signal Pro</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#20242c;--muted:#89909d;--border:#e8eaf0;--green:#159b70;--red:#dc5362;--blue:#4169e1;--input:#f8f9fb}
+body.dark{--bg:#11151c;--card:#1b222d;--text:#edf1f7;--muted:#929cab;--border:#2b3543;--input:#151c26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;transition:background .2s,color .2s}
+button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.4;cursor:not-allowed}
+header{height:65px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.logo{font-size:17px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:12px}.online{font-size:10px;color:var(--green);font-weight:bold}
+.theme-btn{background:var(--input);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:9px;font-size:11px}
+.container{max-width:540px;margin:25px auto;padding:0 15px}.heading{margin-bottom:20px}
+.heading h1{font-size:23px;margin:0 0 6px}.heading p{font-size:12px;color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:19px;margin-bottom:14px}
+.section-title{font-size:10px;letter-spacing:1.2px;color:var(--muted);font-weight:bold;margin-bottom:18px}
+label{display:block;font-size:10px;color:var(--muted);margin:14px 0 7px;font-weight:bold}
+input,select{width:100%;height:43px;border:1px solid var(--border);border-radius:9px;background:var(--input);color:var(--text);padding:0 12px;outline:none;font-size:12px}
+input:focus,select:focus{border-color:var(--blue)}
+.start-btn,.stop-btn{width:100%;padding:14px;border-radius:9px;margin-top:20px;color:white;font-size:12px;font-weight:bold;background:var(--blue)}
+.stop-btn{background:var(--red)}
+.bot-status{display:flex;align-items:center;gap:8px;margin-top:17px;font-size:10px;font-weight:bold}
+.dot{width:8px;height:8px;background:var(--red);border-radius:50%}.dot.active{background:var(--green)}
+.status{margin-top:12px;padding:11px;border-radius:8px;background:var(--input);color:var(--muted);font-size:11px;line-height:1.5}
+.signal-card{text-align:center}.signal-top{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:bold}
+.pair{font-size:17px;font-weight:bold;margin-top:25px}.signal{font-size:34px;font-weight:900;margin:15px 0 10px}
+.no-signal{color:var(--muted)}.buy{color:var(--green)}.sell{color:var(--red)}
+.signal-info{font-size:11px;color:var(--muted);line-height:1.6}
+.timer-box{margin:20px 0;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.timer{font-size:39px;font-weight:800;font-variant-numeric:tabular-nums}.timer-label{font-size:10px;color:var(--muted);margin-top:5px}
+.prompt{font-size:11px;color:var(--muted);margin-bottom:12px}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.win,.lose{padding:13px;border-radius:9px;color:white;font-size:12px;font-weight:bold}.win{background:var(--green)}.lose{background:var(--red)}
+.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px 10px}
+.stat small{font-size:10px;color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:7px}.green{color:var(--green)}
+.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.history-head h3{font-size:12px;margin:0}.clear{background:transparent;color:var(--muted);font-size:10px;padding:7px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:390px}
+th{text-align:left;color:var(--muted);font-size:10px;padding:11px 7px;border-bottom:1px solid var(--border)}
+td{font-size:11px;padding:12px 7px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:bold}
+.tag-buy,.tag-win{background:#e5f6ef;color:#159b70}.tag-sell,.tag-lose{background:#fdebed;color:#dc5362}.tag-pending{background:#fff5df;color:#b78729}
+.empty{text-align:center;color:var(--muted);padding:25px}
+footer{font-size:10px;color:var(--muted);line-height:1.7;padding:8px 3px 25px}
+@media(max-width:380px){.container{padding:0 10px}.card{padding:15px}.stat{padding:12px 7px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Pocket Signal <span>PRO</span></div>
+  <div class="header-right"><div class="online">● ONLINE</div><button class="theme-btn" id="themeBtn" type="button">🌙 Dark</button></div>
+</header>
+<main class="container">
+  <div class="heading"><h1>Dashboard</h1><p>Automatic market signal monitoring</p></div>
+  <section class="card">
+    <div class="section-title">MARKET SETTINGS</div>
+    <label for="api">TWELVE DATA API KEY</label>
+    <input id="api" type="password" placeholder="Masukkan API Key" autocomplete="off">
+    <label for="pair">TRADING PAIR</label>
+    <select id="pair">
+      <option value="EUR/USD">EUR/USD</option><option value="GBP/USD">GBP/USD</option><option value="USD/JPY">USD/JPY</option><option value="AUD/USD">AUD/USD</option><option value="USD/CAD">USD/CAD</option><option value="EUR/JPY">EUR/JPY</option><option value="GBP/JPY">GBP/JPY</option><option value="XAU/USD">XAU/USD</option>
+    </select>
+    <label for="tf">TIMEFRAME</label>
+    <select id="tf"><option value="1min">M1</option><option value="5min">M5</option><option value="15min">M15</option></select>
+    <button class="start-btn" id="botBtn" type="button">▶ MULAI BOT</button>
+    <div class="bot-status"><span class="dot" id="botDot"></span><span id="botState">BOT BERHENTI</span></div>
+    <div class="status" id="status">Masukkan API Key kemudian tekan MULAI BOT.</div>
+  </section>
+  <section class="card signal-card">
+    <div class="signal-top"><span>LATEST SIGNAL</span><span id="signalStatus">NO SIGNAL</span></div>
+    <div class="pair" id="signalPair">EUR/USD</div><div class="signal no-signal" id="signal">NO SIGNAL</div>
+    <div class="signal-info" id="reason">Menunggu bot dimulai.</div>
+    <div class="timer-box hidden" id="timerBox"><div class="timer" id="timer">01:00</div><div class="timer-label" id="timerLabel">SIGNAL VALIDITY</div></div>
+    <div class="prompt hidden" id="prompt">Tunggu waktu signal selesai.</div>
+    <div class="results hidden" id="results"><button class="win" id="win" type="button" disabled>✓ WIN</button><button class="lose" id="lose" type="button" disabled>✕ LOSE</button></div>
+  </section>
+  <div class="stats">
+    <div class="stat"><small>TOTAL</small><strong id="total">0</strong></div>
+    <div class="stat"><small>WIN</small><strong class="green" id="wins">0</strong></div>
+    <div class="stat"><small>WIN RATE</small><strong id="accuracy">—</strong></div>
+  </div>
+  <section class="card">
+    <div class="history-head"><h3>SIGNAL HISTORY</h3><button class="clear" id="clear" type="button">HAPUS RIWAYAT</button></div>
+    <div class="table-wrap"><table><thead><tr><th>TIME</th><th>PAIR</th><th>TF</th><th>SIGNAL</th><th>RESULT</th></tr></thead><tbody id="history"><tr><td colspan="5" class="empty">Belum ada riwayat signal</td></tr></tbody></table></div>
+  </section>
+  <footer>Menggunakan EMA 12/26, RSI 14 dan MACD momentum. Data market menggunakan Twelve Data API, bukan feed resmi Pocket Option. Hasil WIN/LOSE dicatat secara manual. Signal tidak menjamin profit. Gunakan akun demo untuk pengujian.</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const STORAGE="pocket_signal_history_v6",THEME="pocket_signal_theme_v6";
+const SCAN_DELAY=60000,SIGNAL_DURATION=60000;
+let history=[],active=null,interval=null,scanTimeout=null,busy=false,botRunning=false,lastSignalCandle=null,requestController=null;
+
+function loadHistory(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"[]");history=Array.isArray(saved)?saved:[]}catch(e){history=[]}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(history))}catch(e){$("status").textContent="Penyimpanan browser penuh atau tidak tersedia."}}
+function setTheme(theme){document.body.classList.toggle("dark",theme==="dark");$("themeBtn").textContent=theme==="dark"?"☀️ Light":"🌙 Dark";try{localStorage.setItem(THEME,theme)}catch(e){}}
+function initTheme(){let theme="light";try{theme=localStorage.getItem(THEME)||"light"}catch(e){}setTheme(theme)}
+$("themeBtn").addEventListener("click",()=>setTheme(document.body.classList.contains("dark")?"light":"dark"));
+
+function ema(data,period){if(data.length<period)return null;const k=2/(period+1);let value=data.slice(0,period).reduce((a,b)=>a+b,0)/period;for(let i=period;i<data.length;i++)value=data[i]*k+value*(1-k);return value}
+function rsi(data,period=14){if(data.length<period+1)return null;let gain=0,loss=0;for(let i=data.length-period;i<data.length;i++){const change=data[i]-data[i-1];if(change>0)gain+=change;else loss-=change}if(loss===0)return gain===0?50:100;return 100-(100/(1+(gain/period)/(loss/period)))}
+function macd(data){if(data.length<35)return null;const now=ema(data,12)-ema(data,26),previousData=data.slice(0,-1),previous=ema(previousData,12)-ema(previousData,26);return{now,previous}}
+
+function updateStats(){const scored=history.filter(x=>x.result==="WIN"||x.result==="LOSE"),wins=scored.filter(x=>x.result==="WIN").length;$("total").textContent=scored.length;$("wins").textContent=wins;$("accuracy").textContent=scored.length?(wins/scored.length*100).toFixed(1)+"%":"—"}
+function renderHistory(){
+  const body=$("history");body.replaceChildren();
+  if(!history.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.className="empty";td.textContent="Belum ada riwayat signal";tr.appendChild(td);body.appendChild(tr);updateStats();return}
+  history.slice(0,100).forEach(item=>{
+    const tr=document.createElement("tr"),values=[new Date(item.time).toLocaleTimeString("id-ID"),item.pair,item.tf,item.signal,item.result||"PENDING"];
+    values.forEach((value,index)=>{const td=document.createElement("td");if(index>=3){const tag=document.createElement("span");tag.className="tag "+(index===3?(item.signal==="BUY"?"tag-buy":"tag-sell"):(item.result==="WIN"?"tag-win":item.result==="LOSE"?"tag-lose":"tag-pending"));tag.textContent=value;td.appendChild(tag)}else td.textContent=value;tr.appendChild(td)});body.appendChild(tr)
+  });updateStats()
+}
+function updateBotDisplay(){$("botBtn").textContent=botRunning?"■ STOP BOT":"▶ MULAI BOT";$("botBtn").className=botRunning?"stop-btn":"start-btn";$("botDot").classList.toggle("active",botRunning);$("botState").textContent=botRunning?"BOT AKTIF":"BOT BERHENTI"}
+function stopTimer(){if(interval!==null){clearInterval(interval);interval=null}}
+function tick(){if(!active)return;const remaining=Math.max(0,active.end-Date.now()),seconds=Math.ceil(remaining/1000);$("timer").textContent="00:"+String(seconds).padStart(2,"0");if(remaining<=0)expire()}
+function expire(){if(!active||active.expired)return;active.expired=true;stopTimer();$("timer").textContent="00:00";$("signalStatus").textContent="EXPIRED";$("timerLabel").textContent="SIGNAL FINISHED";$("prompt").textContent="Waktu selesai. Silakan pilih hasil transaksi.";$("win").disabled=false;$("lose").disabled=false}
+function resetDashboard(){stopTimer();active=null;$("signalPair").textContent=$("pair").value;$("signal").textContent="NO SIGNAL";$("signal").className="signal no-signal";$("signalStatus").textContent="NO SIGNAL";$("reason").textContent=botRunning?"Mencari signal berikutnya.":"Bot sedang berhenti.";$("timerBox").classList.add("hidden");$("prompt").classList.add("hidden");$("results").classList.add("hidden");$("timer").textContent="01:00";$("win").disabled=true;$("lose").disabled=true}
+
+function createSignal(direction,candleTime,details){
+  if(!botRunning||active)return;
+  const id=Date.now().toString();
+  active={id,signal:direction,pair:$("pair").value,tf:$("tf").value,end:Date.now()+SIGNAL_DURATION,expired:false,result:null};
+  lastSignalCandle=candleTime;
+  history.unshift({id,time:Date.now(),pair:active.pair,tf:active.tf,signal:direction,result:null});save();renderHistory();
+  $("signalPair").textContent=active.pair;$("signal").textContent=direction;$("signal").className="signal "+(direction==="BUY"?"buy":"sell");$("signalStatus").textContent="ACTIVE";$("reason").textContent=details;
+  $("timerBox").classList.remove("hidden");$("prompt").classList.remove("hidden");$("results").classList.remove("hidden");$("prompt").textContent="Tunggu sampai countdown selesai.";$("timerLabel").textContent="SIGNAL VALIDITY";$("win").disabled=true;$("lose").disabled=true;
+  $("status").textContent="Signal "+direction+" berhasil dibuat untuk "+active.pair+".";tick();interval=setInterval(tick,250)
+}
+function saveResult(value){
+  if(!active||!active.expired||active.result)return;
+  active.result=value;const item=history.find(x=>x.id===active.id);if(item)item.result=value;save();renderHistory();resetDashboard();$("status").textContent="Hasil "+value+" tersimpan. Riwayat tetap aman.";if(botRunning)scheduleScan(3000)
+}
+$("win").addEventListener("click",()=>saveResult("WIN"));$("lose").addEventListener("click",()=>saveResult("LOSE"));
+
+async function scanMarket(){
+  if(!botRunning||busy||active)return;
+  const api=$("api").value.trim();if(!api){$("status").textContent="Masukkan Twelve Data API Key terlebih dahulu.";stopBot();return}
+  busy=true;scanTimeout=null;$("status").textContent="Mengambil data market...";requestController=new AbortController();
+  try{
+    const pair=$("pair").value,timeframe=$("tf").value,url=new URL("https://api.twelvedata.com/time_series");
+    url.searchParams.set("symbol",pair);url.searchParams.set("interval",timeframe);url.searchParams.set("outputsize","100");url.searchParams.set("apikey",api);
+    const response=await fetch(url.toString(),{signal:requestController.signal});if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();if(data.status==="error"||!data.values)throw new Error(data.message||"Data market tidak tersedia.");
+    if(!botRunning)return;
+    const candles=data.values.slice().reverse(),closes=candles.map(x=>Number(x.close));
+    if(closes.length<35||closes.some(x=>!Number.isFinite(x)))throw new Error("Data candle belum mencukupi.");
+    const candleTime=candles[candles.length-1].datetime;
+    if(candleTime===lastSignalCandle){$("status").textContent="Menunggu candle baru agar tidak membuat signal berulang.";return}
+    const fast=ema(closes,12),slow=ema(closes,26),strength=rsi(closes,14),momentum=macd(closes);
+    if(fast===null||slow===null||strength===null||!momentum)throw new Error("Indikator belum siap.");
+    const bullish=fast>slow&&strength>=50&&strength<=68&&momentum.now>momentum.previous&&momentum.now>0;
+    const bearish=fast<slow&&strength<=50&&strength>=32&&momentum.now<momentum.previous&&momentum.now<0;
+    if(bullish)createSignal("BUY",candleTime,"EMA bullish, RSI mendukung, MACD menguat.");
+    else if(bearish)createSignal("SELL",candleTime,"EMA bearish, RSI mendukung, MACD melemah.");
+    else $("status").textContent="Belum ada kondisi yang memenuhi strategi. Scan berikutnya menunggu."
+  }catch(error){if(error.name!=="AbortError")$("status").textContent="Gagal mengambil data: "+error.message}
+  finally{busy=false;requestController=null;if(botRunning&&!active&&!scanTimeout)scheduleScan(SCAN_DELAY)}
+}
+function scheduleScan(delay=SCAN_DELAY){clearTimeout(scanTimeout);scanTimeout=null;if(!botRunning||active||busy)return;scanTimeout=setTimeout(()=>{scanTimeout=null;scanMarket()},delay)}
+function startBot(){
+  if(botRunning)return;
+  if(!$("api").value.trim()){$("status").textContent="API Key wajib diisi sebelum memulai bot.";$("api").focus();return}
+  botRunning=true;updateBotDisplay();$("status").textContent="Bot aktif. Menyiapkan pemindaian market pertama...";if(!active)resetDashboard();scheduleScan(1500)
+}
+function stopBot(){botRunning=false;clearTimeout(scanTimeout);scanTimeout=null;if(requestController)requestController.abort();updateBotDisplay();$("status").textContent="Bot dihentikan. Riwayat signal tetap tersimpan.";if(!active)$("reason").textContent="Bot sedang berhenti."}
+$("botBtn").addEventListener("click",()=>{if(botRunning)stopBot();else startBot()});
+$("clear").addEventListener("click",()=>{if(!confirm("Hapus seluruh riwayat signal?"))return;history=[];save();renderHistory();$("status").textContent="Riwayat berhasil dihapus."});
+$("pair").addEventListener("change",()=>{if(active)return;lastSignalCandle=null;$("signalPair").textContent=$("pair").value});
+$("tf").addEventListener("change",()=>{lastSignalCandle=null});
+
+loadHistory();initTheme();renderHistory();updateBotDisplay();resetDashboard();$("status").textContent="Siap. Masukkan API Key lalu tekan MULAI BOT.";
+</script>
+</body>
+</html>
